@@ -2,7 +2,13 @@
 
 The proof in the paper is analytic. These reproducible checks cover finite examples and algebraic formulas. They do not formalize the infinite-volume argument or the asymptotic estimates.
 
-Run `python checks.py` with the Python 3 standard library. The supplied `results.json` was obtained with Python 3.12.14. The script uses assertions, so leave optimization disabled.
+From the directory containing `paper.tex`, run
+
+```
+python checks.py --verify
+```
+
+Python 3.12.14 with the standard library was used for the archived results. Leave assertions enabled. The command recomputes the examples, checks them against `results.json`, runs the independent interval certificate in `cost.py`, and compares its output with `cost.txt`. A successful run prints `All checks passed.`, 46,404 one-label updates, 58,586 rational checks and the integral certificate. To inspect the examples alone, run `python checks.py`.
 
 ## One-particle coupling
 
@@ -16,7 +22,17 @@ A second recursion optimizes the product of the two rewards over all joint stop,
 
 ## Cost of changing the Poisson intensities
 
-For 19,461 rational inputs with square intensity ratio, the script compares the two branches of the optimized cost in Section 8 to its quadratic upper bound and the moving-trap cost. Six examples also compare numerical integrals of the optimized formula and the original entropy plus encounter cost at the optimizer. The two Simpson rules use 4,096 and 8,192 panels on each side of the change of branch and truncate at twelve Brownian standard deviations. The decimal integrals are numerical cross-checks without certified error bounds. The explicit bound in Theorem 1.1 follows from the analytic integral of the squared hitting probability.
+For 19,461 rational inputs with square intensity ratio, the script compares the two branches of the optimized cost in Section 8 to its quadratic upper bound and the moving-trap cost. Six examples also compare numerical integrals of the optimized formula and the original entropy plus encounter cost at the optimizer. The two Simpson rules use 4,096 and 8,192 panels on each side of the change of branch and truncate at twelve Brownian standard deviations. The decimal integrals are numerical cross-checks without certified error bounds. The elementary bound in the paper follows from the analytic integral of the squared hitting probability.
+
+For twice as many blue particles as red in expectation, `cost.py` bounds the ratio of the optimized integral to the moving-trap cost by outward-rounded integer arithmetic. It uses 65,536 trapezoids, a bound on the Lipschitz constant of the derivative and a separate tail bound. The ratio lies strictly between 0.3770615 and 0.3770618. The upper endpoint bounds the normalized limsup of the survival cost. The lower endpoint applies only to the trial integral.
+
+## Small imbalance and the limiting flow
+
+The 4,821 additional rational checks in version 2 cover the following calculations.
+
+* For the Poisson law the quadratic entropy cost is minimized over both intensity changes with prescribed difference. For the sign law the corresponding expression is the reciprocal variance times the squared charge change. There are 3,234 parameter choices for these paired identities.
+* In 1,575 examples the product rule for the weighted current equation in Section 9 is checked on the values and derivatives of the weight, the flux and the current.
+* For the equal-speed formula, take a lazy walk with probabilities 1/4, 1/2, 1/4 and mesh equal to the square root of 2/n. Its n-step kernel has squared norm `binom(4n,2n)/16^n`. Five cases compare the binomial identity with direct summation. In seven cases up to n = 4096 the square of the discrete minimum, given by `1/(2*n*norm2**2)` with `norm2` the squared norm, lies strictly between pi and `pi*(1+1/(4n))`. The tests enclose pi by rational alternating sums in Machin's formula. The displayed coefficients use decimal rounding.
 
 ## Typesetting
 

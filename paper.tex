@@ -49,7 +49,7 @@
 {\fontsize{19bp}{23bp}\selectfont\bfseries The moving-trap conjecture for\\ two-species annihilation\par}
 \vspace{6pt}{\large Zirun Nie\par}
 {\small Qiuzhen College, Tsinghua University\par}
-\vspace{3pt}Version 1.0, 27 December 2026
+\vspace{3pt}Version 2.0, 27 December 2026
 \end{center}
 
 \noindent\textbf{Abstract.}
@@ -62,11 +62,14 @@ moving traps at the excess density $\delta$. This gives
 $\pi b\delta\,t/\log t$ in dimension two, where $b$ is the majority
 jump rate. On the line a spatial change of initial intensities gives a
 strictly smaller cost. At a two-to-one initial Poisson intensity ratio
-the logarithmic cost is at most $9-6\sqrt2$ times the prediction in
-the limit superior. On the line the cost is of order $\delta^2\sqrt t$ near balance. We allow different positive jump
-rates and either instantaneous annihilation or any fixed positive
-reaction rate. The proof compares the effect of a death on future
-encounters to an optimal stopping problem for walks of two speeds.
+the logarithmic cost divided by the prediction has limit superior
+below $0.3770618$. We determine the exact coefficient of
+$\delta^2\sqrt t$ on the line as time tends to infinity and then
+$\delta$ tends to zero. A variational problem for a two-phase heat
+equation gives the coefficient. At common jump rate $a$ and limiting
+initial charge variance $\sigma^2$ it equals $\sqrt{\pi a}/\sigma^2$.
+We allow distinct positive jump rates and either instantaneous
+annihilation or any fixed positive reaction rate.
 
 \section{Minority decay and the excess density}\label{sec:rates}
 
@@ -81,13 +84,11 @@ Lebowitz~\cite{BL} had determined the orders $\sqrt t$, $t/\log t$
 and $t$ for the negative logarithm of the minority density in
 dimensions one, two and three or higher, respectively.
 
-Near balance most majority walkers disappear in collisions. Retaining
-all their free paths would lead to too fast a decay. Even after waiting for the minority to
-become sparse, one must account for collisions of surviving majority
-walkers with other minority particles. A single such collision may
-remove a walker about to reach the tagged particle. In addition, on the
-line changing the initial excess in a diffusive interval costs as much in
-order as avoiding the traps. This second mechanism changes the answer.
+Even after waiting for the minority to become sparse, a collision
+can remove a majority walker about to reach the tagged particle.
+On the line a second mechanism changes the answer. Changing the
+initial imbalance on a diffusive interval and avoiding the traps
+both cost order $\sqrt t$ on the logarithmic scale.
 
 \subsection{The particle systems}
 
@@ -131,7 +132,8 @@ In dimension one, for the Poisson law and every $0<\alpha<\beta$,
  \le 1-(2-\sqrt2)\frac{\min\{\alpha,2\sqrt\alpha(\sqrt\beta-\sqrt\alpha)\}}{\delta}<1.
 \end{equation}
 In particular, when $\beta=2\alpha$ this ratio has limit superior at
-most $9-6\sqrt2<0.515$. For either law on the line, $-\log\rho(t)\asymp\sqrt t$ at fixed
+most $9-6\sqrt2<0.515$ by this formula. Direct evaluation of the
+integral in \eqref{eq:cost} sharpens this to a strict bound of $0.3770618$. For either law on the line, $-\log\rho(t)\asymp\sqrt t$ at fixed
 positive bias. As $\delta\downarrow0$,
 \begin{equation}\label{eq:order}
  c\delta^2\le
@@ -144,9 +146,12 @@ fixed compact subinterval of $(0,\infty)$ and for the sign law near
 $p=1/2$. In each time limit the initial law and the rates are fixed.
 \end{theorem}
 
-The integral bound \eqref{eq:cost} below proves
-\eqref{eq:strict} without assuming that a limiting constant exists on
-the line. Determining the exact one-dimensional rate remains open here.
+Theorem~\ref{th:small} identifies the exact coefficient in
+\eqref{eq:order}. If the initial charge variance tends to
+$\sigma^2\in(0,\infty)$ then, after division by $\delta^2$, both
+middle quantities tend to $I(a,b)/\sigma^2$, with $I$ given by
+\eqref{eq:action} and $I(a,a)=\sqrt{\pi a}$. The existence of a
+one-dimensional limit at each fixed bias remains open here.
 
 \subsection{Unequal speeds and the comparison method}
 
@@ -185,6 +190,12 @@ Sections~\ref{sec:restart} and~\ref{sec:upper} convert the stopping
 estimate into an exponential comparison. Section~\ref{sec:lower} proves
 the reverse bound. Sections~\ref{sec:line} and~\ref{sec:tilt} treat the
 distinct effects of crossings and initial imbalances on the line.
+
+Sections~\ref{sec:small}--\ref{sec:exact} determine the small-bias
+coefficient. A single surviving particle has zero mass in a
+macroscopic limit. To detect one, we combine a compactness principle
+for rare events with an estimate on the number of reactions forced
+in a final time window.
 \section{Local estimates after a fixed initial bias}\label{sec:fields}
 
 The generator of the rate-one walk is
@@ -361,8 +372,8 @@ Now let $X$ have rate $a$, started at $(s_0,x)$. Define
  \qquad s_0\le\tau\le t,
 \]
 where $\tau$ runs over stopping times. If $a=b$ this equals $f(s_0,x)$.
-With unequal rates a particle may increase the probability in expectation of
-a future hit by choosing when to switch speeds. We need the loss to be
+With unequal rates a particle may increase its chance of a future
+hit by choosing when to switch speeds. We need the loss to be
 strictly smaller than a logarithm.
 
 \begin{proposition}\label{prop:stop}
@@ -1081,10 +1092,55 @@ Together with \eqref{eq:trap} this proves \eqref{eq:strict}.
 For $\beta=2\alpha$ we have $\gamma/\delta=2(\sqrt2-1)$, giving
 $1-2(2-\sqrt2)(\sqrt2-1)=9-6\sqrt2$.
 
+\subsection{A certified bound for a two-to-one intensity ratio}
+
+When $\beta=2\alpha$ the integral in \eqref{eq:cost} yields the
+stronger estimate
+\[
+ \limsup_{t\to\infty}\frac{\log\rho(t)}{\log S_\delta(t)}
+ \le R < 0.3770618 .
+\]
+Here $R$ is the ratio of the integral to $\delta\sqrt{8b/\pi}$.
+Rescaling the intensities and space gives $\beta=b=1$ and
+$\alpha=1/2$ in this ratio. With $A=\sqrt{2/\pi}$ and
+$p(y)=A\int_0^y e^{-x^2/2}\dd x$, we have
+\[
+ R=\frac2A\int_0^\infty F(p(y))\dd y,\qquad
+ F(p)=
+ \begin{cases}
+ \tfrac32-\sqrt2,&0\le p\le1/\sqrt2,\\
+ \tfrac32-p-\tfrac1{2p},&1/\sqrt2<p\le1.
+ \end{cases}
+\]
+The formulas agree in value and first derivative at $1/\sqrt2$.
+We have $|F'|\le1/2$, $|F''|\le2\sqrt2$ on the two open pieces
+and $|p'|,|p''|\le1$. Thus the derivative of $F\circ p$ is
+Lipschitz with constant $4$. The trapezoid rule on $[0,8]$ with
+step $h=2^{-13}$ has error at most $32h^2/12$ by integration
+of the linear interpolation error. Beyond $8$, the integral is
+bounded by $\int_8^\infty\overline\Phi(y)\dd y\le\phi(8)<10^{-13}$.
+
+For completeness, the accompanying \texttt{cost.py} evaluates
+the trapezoid sum using integer intervals. At each node the
+partial sums through degrees $125$ and $124$ in $y^2/2$ bound
+$p(y)$ from below and above, respectively, in
+\[
+ p(y)=Ay\sum_{j=0}^\infty
+             \frac{(-y^2/2)^j}{j!\,(2j+1)}.
+\]
+These inequalities follow by integrating the Taylor remainder
+for the exponential. Use Horner evaluation with outward rounding
+to multiples of $10^{-36}$, then use monotonicity of $F$.
+To bound $A$ use the alternating series for both arctangents in
+$\pi=16\arctan(1/5)-4\arctan(1/239)$ and integer square roots.
+Including both analytic errors gives
+$0.3770615<R<0.3770618$. The lower endpoint here bounds the
+integral ratio only.
+
 \subsection{The dependence on the initial bias}
 
-A different change of measure gives the sharp order as
-$\delta\downarrow0$. For Poisson laws assume the intensities stay
+A direct change of measure gives the order in \eqref{eq:order}
+before we turn to the exact coefficient. For Poisson laws assume the intensities stay
 in a fixed compact subinterval of $(0,\infty)$. For the sign law
 take $p$ close to $1/2$. We prove
 \begin{equation}\label{eq:bias}
@@ -1133,6 +1189,588 @@ and of $\delta$ disappear on division by $\sqrt t$ and passage to
 the time limit. The remaining constant in \eqref{eq:bias} is
 independent of $\delta$ in the stated range. Together with
 \eqref{eq:lineupper} this proves \eqref{eq:order}.
+
+\section{The exact coefficient near balance on the line}\label{sec:small}
+
+For a small excess $\delta$, a diffusive interval contains order
+$\delta\sqrt t$ excess particles. Changing its initial charge by this
+amount has a logarithmic cost of order $\delta^2\sqrt t$. After the
+initial local reactions, changing the trajectories of a positive
+fraction of the remaining particles is more expensive. We now
+justify this distinction and identify the exact cost in the iterated
+limit of long time followed by small excess.
+
+Write $\Psi(z)=az_+-bz_-$ with $z_\pm=\max(\pm z,0)$.
+For $f\in L^2(\R)$ write $u^f$ for the solution
+\begin{equation}\label{eq:flow}
+ \partial_s u=\tfrac12\partial_{xx}\Psi(u),\qquad u(0,x)=f(x)-1 .
+\end{equation}
+The solution class and its uniqueness are specified below. Define
+\begin{equation}\label{eq:action}
+ I(a,b)=\inf\left\{\frac12\int_{\R} f^2\dd x:
+                \sup_{x\in\R} u^f(1,x)>0\right\}.
+\end{equation}
+The two-phase diffusion in \eqref{eq:flow} also occurs in the
+fluctuation limit in~\cite{Qiu}. Here it is driven by a deterministic
+perturbation of the mean, selected by the probability cost of
+survival.
+
+\begin{theorem}\label{th:small}
+On the line, let $\delta\downarrow0$ with the initial charge variance
+$\sigma_\delta^2$ tending to $\sigma^2\in(0,\infty)$. This variance
+is $\alpha+\beta$ for Poisson counts and $1-\delta^2$ for signs.
+For fixed $a,b>0$ and $\kappa\in(0,\infty]$,
+\begin{equation}\label{eq:exact}
+ \lim_{\delta\downarrow0}\liminf_{t\to\infty}
+     \frac{-\log\rho(t)}{\delta^2\sqrt t}
+ =
+ \lim_{\delta\downarrow0}\limsup_{t\to\infty}
+     \frac{-\log\rho(t)}{\delta^2\sqrt t}
+ =\frac{I(a,b)}{\sigma^2}.
+\end{equation}
+Here $0<I(a,b)<\infty$, and $I(a,a)=\sqrt{\pi a}$.
+\end{theorem}
+
+In particular the answer at equal speeds and unit variance is
+$\sqrt{\pi a}$, independently of the reaction parameter. The two
+inner limits in \eqref{eq:exact} are taken as lower and upper limits
+separately. Existence of a logarithmic rate at each fixed bias would
+be stronger in this respect.
+
+\subsection{The deterministic flow}
+
+Set $V(v)=\Psi(v-1)+b$, with slopes between
+$m=\min(a,b)>0$ and $M=\max(a,b)$ and $V(0)=0$.
+The equation for $v=u+1$ is $v_s=\tfrac12(V(v))_{xx}$.
+Use the weight $\omega(x)=\exp(-\sqrt{1+x^2})$ and
+$G(x)=e^{-|x|}/2$, the kernel of $(1-\partial_{xx})^{-1}$.
+Write $\|w\|_{-1}^2=\langle w,G*w\rangle$ for the $H^{-1}(\R)$
+norm squared. Spatial brackets on the line denote integration or
+distributional pairing.
+
+We record a weighted estimate which will also handle small currents.
+Suppose
+\begin{equation}\label{eq:controlled}
+ v_s=\tfrac12(V(v))_{xx}-\partial_x J,\qquad
+ w=\omega v\in L^2([0,1]\times\R),\qquad
+ j=\omega J\in L^2([0,1];L^1(\R)).
+\end{equation}
+Here and below the equation includes its initial trace in distributions,
+with $w(0)\in H^{-1}$. Set $z=\omega V(v)$,
+$k=\omega'/\omega$ and $l=\omega''/\omega$. Then
+\begin{equation}\label{eq:wflow}
+ w_s=\tfrac12 z_{xx}-\partial_x(kz+j)+\tfrac12 lz+kj .
+\end{equation}
+For a difference of two solutions use the differences $w,z,j$
+in the same equation. In either case $wz\ge m w^2$ and
+$|z|\le M|w|$. With $E=\|w\|_{-1}^2$,
+\begin{align}
+ \tfrac12 E'(s)+c\|w\|_2^2
+ &\le C E(s)+\int_{\R} |j| \big(|G'*w|+C|G*w|\big)\dd x .
+ \label{eq:energyflow}
+\end{align}
+Indeed the second derivative gives
+$\tfrac12\langle G*w-w,z\rangle$. The other terms in $z$ are bounded
+by $C\sqrt E\,\|w\|_2$ since $\|G*w\|_{H^1}=\sqrt E$.
+Both convolutions on the right are bounded in supremum norm by
+$C\|w\|_2$. Thus
+\begin{equation}\label{eq:flowbound}
+ \sup_{s\le1} E(s)+\int_0^1\|w\|_2^2\dd s
+ \le C\left(E(0)+\int_0^1\|j\|_1^2\dd s\right).
+\end{equation}
+For justification, convolve \eqref{eq:wflow} in space with a smooth
+approximate identity and pair with the resolvent of the smoothed
+field. The terms before imposing the inequalities converge in
+$L^1$ in time. The difference of two smoothings has a right side in
+the energy identity tending to zero in $L^1$, by the $L^2$ bounds
+for $w,z$ and $L^2_s L^1_x$ bound for $j$. This gives convergence in
+$C([0,1];H^{-1})$ and proves the identity including the traces.
+In particular the unforced flow is unique in this weighted class.
+
+For completeness, existence with $f\in L^2$ follows by implicit time
+steps of size $h$. Given $v_{i-1}$ minimize over $q\in H^1(\R)$
+\[
+ \int_{\R} \left[\int_0^{q(x)}V^{-1}(r)\dd r
+       +\tfrac h4 |q'(x)|^2-v_{i-1}(x)q(x)\right]\dd x .
+\]
+This is coercive and strictly convex. Its minimizer $q_i=V(v_i)$
+satisfies $v_i-v_{i-1}=\tfrac h2 q_i''$.
+Testing by $v_i$ gives
+$\sup_i\|v_i\|_2^2+ c\sum_i h\|v_i'\|_2^2\le C\|f\|_2^2$.
+Testing by $q_i-q_{i-1}$ for $i\ge2$ shows that $\|q_i'\|_2$ is
+nonincreasing. Hence $\|v_i'\|_2\le C(ih)^{-1/2}\|f\|_2$.
+The linear interpolants have bounded time derivative in
+$L^2_s H^{-1}_x$ and are within $O(h)$ of the step functions in
+$L^2_s H^{-1}_x$. This gives local $L^2$ compactness of the step
+functions. Indeed spatial mollification at radius $r$ costs $O(r)$
+in $L^2$ by the gradient estimate, and the mollified interpolants
+are compact on bounded cylinders by their spatial and temporal
+derivative bounds. Sending $h\to0$ then $r\to0$ passes the Lipschitz
+flux to the limit and yields \eqref{eq:flow}, with $v(0)=f$.
+The $L^2$ and positive-time gradient bounds hold at every $s>0$
+by weak lower semicontinuity and distributional continuity.
+In particular $v(s,\cdot)$ is continuous and
+$\|v(1,\cdot)\|_\infty\le C\|f\|_2$.
+
+This shows $I>0$. To see finiteness start with a smooth compactly
+supported $f$ exceeding one on an interval. A positive test on that
+interval still has positive pairing with $u^f$ at small time $s>0$.
+Scaling $f$ to $f(\sqrt{s}\,\cdot)$ takes that time to one.
+By \eqref{eq:flowbound} any positive pairing at time one persists
+under small $L^2$ perturbations, so smooth compactly supported functions
+suffice for the infimum. If $a=b$, the condition in \eqref{eq:action}
+is $\sup_x(g_a*f)(x)>1$, where $g_a$ is the centered Gaussian
+density of variance $a$. Therefore
+$I(a,a)=1/(2\|g_a\|_2^2)=\sqrt{\pi a}$ by Cauchy--Schwarz and
+scalar multiples of $g_a$.
+
+\section{Macroscopic limits on exponentially rare events}\label{sec:rare}
+
+We give a compactness statement for events of cost $O(N)$ in one
+dimension, with space divided by $N$, time by $N^2$ and each
+particle assigned mass $1/N$. The scale $N\to\infty$ may be real.
+We write $A^N_s,B^N_s$ for the resulting empirical measures and
+$\mu^N$ for the measure putting mass $1/N$ at each scaled reaction
+time and site up to time one, including initial cancellations.
+A law of large numbers alone would give no information on the events
+needed for \eqref{eq:exact}.
+
+\begin{proposition}\label{prop:rare}
+Fix a homogeneous law as in Section~\ref{sec:rates}, and let $E_N$
+be events along a sequence $N\to\infty$ with
+$\limsup N^{-1}\log(1/\PP(E_N))\le \cB<\infty$.
+There are a subsequence and outcomes in $E_N$ such that the following
+conclusions hold.
+\begin{enumerate}
+\item The occupation measures $A^N_s\dd s,B^N_s\dd s$ converge
+locally weakly to densities $A,B$, and $\mu^N$ converges locally
+weakly to a nonnegative measure $\mu$ on $[0,1]\times\R$.
+The signed measures converge at every time in spatial tests to a
+distributionally continuous charge $u$ with $u=A-B$ almost
+everywhere. We have $A B=0$ almost everywhere.
+\item With $m_0=u(0)$ and
+$\Lambda(q)=\log\EE\exp(q(\xi_0(0)+\delta))$, for all smooth
+compactly supported $\varphi$,
+\begin{equation}\label{eq:entropy0}
+ \langle m_0+\delta,\varphi\rangle
+ \le \cB+\int_{\R}\Lambda(\varphi(x))\dd x .
+\end{equation}
+\item For $(U,c)=(A,a),(B,b)$ there are currents $J_U$ satisfying
+\begin{equation}\label{eq:loss}
+ \partial_s U=\tfrac c2\partial_{xx}U-\partial_x J_U-\mu,
+ \qquad
+ \int_0^1\int_{\R}\frac{|J_U|^2}{2c U}\dd x\dd s\le \cB .
+\end{equation}
+The currents vanish where their densities vanish. The equations
+include initial counts before cancellation and terminal survivors,
+with nonnegative terminal traces. Moreover
+\begin{equation}\label{eq:boundU}
+ \|\omega U\|_{L^2(\dd s\dd x)}
+ +\mathop{\rm ess\,sup}_{s\le1}\int_{\R}\omega^2 U(s,x)\dd x\le C
+\end{equation}
+uniformly for bounded $\cB$ and bounded initial means.
+\end{enumerate}
+For product initial laws with bounded continuous spatial profiles
+sampled at $x/N$ and constant outside a compact interval, the
+conclusions hold with the local mean and log moment in
+\eqref{eq:entropy0}. In particular for $\cB=0$ the initial charge is
+the prescribed mean and both currents vanish.
+\end{proposition}
+
+\begin{proof}
+We give the extraction and the proof of segregation. All estimates
+below are imposed on the same outcomes. If a countable family of
+inequalities each fails with probability at most
+$\exp(-(\cB+\epsilon)N)$ for some positive margin, we may enforce
+each of them eventually by taking a diagonal subsequence. The margin
+may depend on the inequality. Bounds with threshold $\cB$ are obtained
+by imposing all positive rational margins.
+
+\paragraph{Free paths.}
+For each species continue its free walks after death. Interpolate
+linearly between jump times, changing positions by at most $1/N$.
+Mark each path by its scaled death time $\tau\in[0,1]$, or by the
+isolated value $\infty$ for survival through time one.
+Let $M^N$ be their marked empirical measure and $\nu^N$ its free-path
+marginal. Write $P$ for Brownian path measure of variance parameter
+$c$ started with the initial mean of that species times Lebesgue
+measure, using the spatial profile in the inhomogeneous case.
+The mean $P^N$ of $\nu^N$ converges on bounded starting intervals to
+$P$ by the walk invariance principle and Riemann summation.
+For a continuous path $X$ put $H(X)=\sup_{s\le1}\omega(X_s)$.
+The finite measures $H P^N$ are uniformly tight and bounded.
+Indeed the contribution from distant starts decays exponentially
+by \eqref{eq:disp}, and on bounded starting intervals this follows
+from the invariance principle.
+
+For bounded measurable $F$ with $|F|\le C_F H$, independence gives
+\begin{equation}\label{eq:pathmgf}
+ \EE\exp(N\langle \nu^N,F\rangle)
+ \le \exp\left(N\int(e^F-1)\dd P^N\right)
+\end{equation}
+by the Poisson formula or $1+x\le e^x$ for signs.
+We can ensure uniform tightness of $H M^N$ on the selected outcomes.
+For a compact set $K$ of free paths take $F=L H\ind_{K^c}$.
+The right-hand exponent divided by $N$ is at most
+$(e^L-1)\int_{K^c} H\dd P^N$. For tolerance $\epsilon$, choose
+$L\epsilon>\cB+2$, then $K$ so the latter bound is less than one.
+Use tolerances tending to zero, and a similar test for the total
+mass. The mark space is compact. Take weak limits of $H M^N$ and
+divide by $H$ to obtain $M$ with marginal $\nu$.
+Equation~\eqref{eq:pathmgf} gives
+\begin{equation}\label{eq:entpath}
+ \int F\dd\nu\le \cB+\int(e^F-1)\dd P .
+\end{equation}
+For clarity, one may first use a countable determining family of
+bounded continuous functions of finitely many rational-time values
+with cutoffs in the starting position. On any bounded starting
+interval these functions approximate bounded measurable tests in
+$L^1(\nu+P)$ with a common supremum bound, by the monotone class
+theorem and regularity. Then truncate in starting position, using
+$\int H\dd(\nu+P)<\infty$. Thus \eqref{eq:entpath} holds for all
+bounded tests dominated by a multiple of $H$, and in particular
+$\nu\ll P$. The same exponential argument applied directly to the
+initial signed count gives \eqref{eq:entropy0}.
+
+The live occupation measures are read from $M$ by integrating up
+to the mark. The death measures are read by evaluating at finite
+marks. Both operations are continuous against compactly supported
+tests after weighting by $H$, since evaluation errors are $O(1/N)$
+in space. Each reaction gives the same location for both colours.
+In signed tests at a fixed time $s$ we can include the stopped
+positions $X_{s\wedge\tau}$ of all paths, since the stopped pair
+contributions cancel up to the interpolation error. This proves
+convergence and continuity of the charge even at atoms of the death
+measure. At time one the isolated mark $\infty$ gives convergence of
+the two terminal measures separately. At almost every intermediate
+time each colour is given by paths with $\tau>s$.
+
+\paragraph{Local square integrability.}
+The weighted mass bound in \eqref{eq:boundU} follows from
+\eqref{eq:entpath} with $F=H$. To obtain the other bound, take a
+bounded compactly supported space-time test $g$ and put
+$F(X)=\int_0^1 g(s,X_s)\dd s$. For a Brownian path started at any
+space-time point, the expected remaining integral of $|g|$ is at
+most $C\|g\|_2$, since the heat kernel is square integrable in
+space-time on this time interval in dimension one. Also
+$\int(\int_0^1 |g(s,X_s)|\dd s)^2\dd P\le C\|g\|_2^2$ by bounded
+initial intensity and Cauchy--Schwarz. Order the times in the
+exponential series. Integrating the last time conditionally gives a
+factor at most $C\|g\|_2$ for each term beyond the second. Thus
+$\int(e^F-1-F)\dd P\le C'\|g\|_2^2$ for $\|g\|_2$ sufficiently small.
+Apply \eqref{eq:entpath} to $F$ and $-F$. By duality the free
+space-time density under $\nu$ differs from the bounded one under
+$P$ by an $L^2$ function of bounded norm. Live mass is dominated
+by free mass, proving \eqref{eq:boundU}.
+
+\paragraph{Segregation.}
+Two opposite paths which are both alive through a positive time
+cannot reverse their order before that time in the limiting support.
+For instantaneous reaction this follows from the nearest-neighbour
+property. For finite reaction, fix rational $0<r'<r<1$.
+For any specified pair the probability that its free paths change
+order by $r'$ and its pair clock does not ring during contact through
+$r$ is at most $p_N=o(1)$, uniformly in the starting positions.
+After first meeting, recurrence of the relative walk makes its local
+time at zero over $(r-r')N^2$ tend to infinity in probability.
+The strong Markov property gives the bound.
+
+In a fixed bounded scaled starting interval there are at most $CN$
+labels on the selected outcomes, for $C$ sufficiently large, by a
+Poisson tail or \eqref{eq:pathmgf}. If two sets of at least
+$\epsilon N$ labels of opposite colours each survive through $r$,
+and every cross pair changes order by $r'$, pair subsets of
+$\lfloor\epsilon N\rfloor$ labels by their initial indices.
+Given initial labels, distinct specified pairs have independent
+free paths and pair clocks. The probability of such sets, together
+with the count bound, is at most
+$2^{2CN}p_N^{\lfloor\epsilon N\rfloor}$.
+This is smaller than any fixed exponential in $N$. Use the diagonal
+selection for rational parameters and increasing starting intervals.
+A strict reversal between two times before $r'$ persists on open
+path neighborhoods, giving the asserted exclusion for the supports
+of the limiting measures with $\tau>s$, for every $s>0$ by choosing
+$r'<r<s$.
+
+If their endpoint densities at time $s$ overlap on a set of positive
+Lebesgue measure, disintegrate both live path measures at a common
+endpoint in that set. Almost surely the paths drawn lie in the
+respective supports. The conditional laws up to $s$ are absolutely
+continuous with respect to Brownian paths run backwards from that
+endpoint, by $\nu\ll P$ and reversibility under Lebesgue measure.
+Two independent such reversed Brownian paths almost surely have
+differences of both signs arbitrarily close to the common endpoint.
+This contradicts the exclusion. Thus $A B=0$ almost everywhere.
+
+\paragraph{The current bound.}
+For a smooth compactly supported space-time function $\phi$, allowing
+nonzero traces at both times, let $D_N(\phi)$ be the sum, over live
+jumps of one colour, of the change of $\phi$ in space, minus its
+predictable compensator, divided by $N$. Count a jump causing a
+death before removing both labels. The exponential martingale for
+jumps gives an upper bound of one for the expectation of
+\[
+ \exp\left\{N D_N(\phi)-
+ \frac{cN^3}{2}\int_0^1\!
+ \left\langle U^N_s,\sum_{\pm}
+       \left(e^{\Delta_\pm\phi}-1-\Delta_\pm\phi\right)\right\rangle
+ \dd s\right\},
+\]
+where $\Delta_\pm\phi=\phi(s,x\pm N^{-1})-\phi(s,x)$.
+One can first use finite systems and then local convergence and
+Fatou's lemma. Dividing the compensator in this exponent by $N$
+gives the limit $\tfrac c2\iint U|\phi_x|^2$.
+Summation along the paths gives, with counts before cancellation
+at zero and live counts at time one,
+\[
+ D_N(\phi)\longrightarrow
+ D(\phi)=\langle U_1,\phi_1\rangle-\langle U_{0-},\phi_0\rangle
+ +\int\phi\dd\mu-\iint U(\phi_s+\tfrac c2\phi_{xx}) .
+\]
+The Taylor errors vanish by the local mass bounds.
+Enforcing the exponential inequalities on a countable dense class
+and passing to the limit yields
+$D(\phi)\le \cB+\tfrac c2\iint U|\phi_x|^2$.
+Optimization over scalar multiples and Hilbert space duality on
+the closure of the gradients give $D(\phi)=\iint J_U\phi_x$
+with the bound in \eqref{eq:loss}. This completes the proof.
+\end{proof}
+
+\section{The cost of a surviving minority particle}\label{sec:exact}
+
+\subsection{Vanishing transport errors}
+
+We now send the bias to zero after taking the macroscopic limit.
+The next estimate distinguishes initial fluctuations from fluctuations
+in the motions. The entropy bounds of Proposition~\ref{prop:rare}
+apply separately to both. The mobility in the current bound is the
+surviving density, which becomes small.
+
+\begin{lemma}\label{lem:vanish}
+Take any sequence of the limits of Proposition~\ref{prop:rare}
+with the homogeneous initial laws of Theorem~\ref{th:small},
+$\delta\downarrow0$ and $\cB\le K\delta^2$.
+Along a subsequence there is $f\in L^2(\R)$ with
+$\tfrac12\|f\|_2^2\le K\sigma^2$ such that
+\begin{equation}\label{eq:strong}
+ \omega(u/\delta-u^f)\longrightarrow0
+ \quad\text{in }L^2([0,1]\times\R)
+          \text{ and } C([0,1];H^{-1}(\R)).
+\end{equation}
+In addition $A/\delta$ and $B/\delta$ converge locally in
+space-time $L^2$ to $(u^f)_+$ and $(u^f)_-$, and $J_U/\delta$
+tends to zero locally in $L^1$.
+\end{lemma}
+
+\begin{proof}
+Put $f_\delta=(m_0+\delta)/\delta$. Substitution of $\delta\varphi$
+in \eqref{eq:entropy0} gives
+\[
+ \langle f_\delta,\varphi\rangle\le K+
+     \int_{\R}\delta^{-2}\Lambda(\delta\varphi(x))\dd x .
+\]
+For $|\varphi|\le1$ supported on an interval of length two, the right
+side is bounded uniformly. Thus the signed measures $f_\delta$
+have uniformly bounded variation on each unit interval, independently
+of its position. They have a locally weak limit $f$ along a subsequence,
+and $\omega f_\delta\to\omega f$ strongly in $H^{-1}$ since the
+weighted measures have tight total variation and the kernel $G$ is
+bounded and continuous. For each fixed test, Taylor expansion gives
+$\langle f,\varphi\rangle\le K+\tfrac12\sigma^2\|\varphi\|_2^2$.
+By duality this is the claimed bound on $f$.
+
+By segregation, $A=u_+$ and $B=u_-$. Subtracting
+\eqref{eq:loss} gives \eqref{eq:controlled} for
+\[
+ v=1+u/\delta,\qquad J=(J_A-J_{B})/\delta.
+\]
+Use $w=\omega v$, $j=\omega J$ as before. For any measurable $g$,
+Cauchy--Schwarz and \eqref{eq:loss} give
+\begin{equation}\label{eq:current}
+ \iint |j g|\le C_K\left(\iint \omega^2 |u|\,|g|^2\right)^{1/2}.
+\end{equation}
+The same bound holds for each $\omega J_U/\delta$.
+Taking $g$ depending only on time, \eqref{eq:boundU} gives
+$\|j\|_{L^2_s L^1_x}\le C_K$. Thus \eqref{eq:flowbound} gives
+\[
+ \sup_s\|w(s)\|_{-1}+\|w\|_{L^2(\dd s\dd x)}\le C .
+\]
+Since $|u|\le\delta(1+|w|/\omega)$, \eqref{eq:current} already
+gives the asserted local $L^1$ convergence of the individual currents.
+
+For strong convergence, use \eqref{eq:energyflow} for the difference
+$W=\omega(v-1-u^f)$ from the unforced solution. For
+$g=G*W$ or $G'*W$ we have $\|g(s)\|_2\le\|W(s)\|_{-1}$ and
+$\|g(s)\|_\infty\le C\|W(s)\|_2$. Consequently
+\[
+ \iint \omega^2 |u||g|^2
+ \le \delta\int_0^1\!\left(
+ \|g\|_2^2+\|w\|_2\|g\|_2\|g\|_\infty\right)\dd s
+ \le C\delta .
+\]
+The last inequality uses the uniform estimates for both solutions.
+By \eqref{eq:current} the integral of the current error in the
+difference inequality is $O(\sqrt\delta)$. The initial difference tends
+to zero in $H^{-1}$, so Gronwall's inequality proves
+\eqref{eq:strong}. Taking positive and negative parts proves the
+remaining assertion.
+\end{proof}
+
+\subsection{A terminal condition forced by a single survivor}
+
+The limiting empirical measure assigns zero mass to an individual
+particle. We need a separate necessary condition for there to be even
+one surviving $A$ at the origin.
+
+\begin{lemma}\label{lem:lastwindow}
+Fix a rational $s\in(0,1)$ and put $r=\sqrt{(1-s)/2}$.
+For any $h>0$ the probability that
+\begin{align*}
+ &A_{N^2}(0)>0,\qquad B^N_s([-r,r])\ge h,\\
+ &\mu^N([s,1]\times[-M r,M r])<c h
+\end{align*}
+is at most $C_{s,h}\exp(-c'\min(h,1)N r)$ for all large $N$.
+Here $M,c,c'>0$ can be chosen independently of $s,h,N$ and of
+the bias for bounded initial intensities.
+\end{lemma}
+
+\begin{proof}
+Restart at $sN^2$. Set $l=rN$ so the remaining time is $2l^2$.
+We test free $B$ paths starting at $|y|\le l$. During the first
+$l^2$ units require them to stay in $[-Ml,Ml]$. At the intermediate
+time, the probability of being at any prescribed site in either
+$[\lceil l\rceil,2\lceil l\rceil]$ or its reflection, with this
+restriction, is at least $c_1/l$. Indeed the unrestricted kernel
+has this lower bound. Paths leaving the box in the first half of
+the interval cost at most $C e^{-cM}/l$ by the maximal displacement
+bound and the remaining heat kernel. Reverse the path to handle the
+second half.
+
+Consider any proposed tag starting anywhere at restart with path $Z$
+ending at zero. For the second $l^2$ units use the first-contact test
+of Lemma~\ref{lem:cross}, with its two starting intervals at the
+intermediate time and with the larger box $[-Ml,Ml]$.
+If the tag starts this second interval at a nonnegative site, take
+the negative starting interval and require the free $B$ to end
+strictly positive to force a crossing. Use the reflected condition
+for a negative tag start. The proof of Lemma~\ref{lem:cross} applies
+verbatim to the pending mass on each side. More precisely the
+Poisson martingale bound holds for the unconditioned tag from
+any starting point. On the event that it ends at zero the order
+argument then gives at least $c_2 l$ total success mass, except on
+an event of unconditional probability $O(e^{-c_3 l})$.
+No conditioning of the target jump process on its endpoint is used.
+
+By the first half of the test, for each such good tag the probability
+of success from every $|y|\le l$ is at least $c_1 c_2$.
+For a fixed candidate, given its path and the restart configuration,
+the tests on the free $B$ paths are independent. Except with
+probability at most $e^{-c_4 hN}$ they give at least $c_5 hN$ successes
+when the count is at least $hN$. If the tag survives, each success
+requires a distinct death in the box during the time window. Indeed,
+as in Section~\ref{sec:line}, use independent tests for immediate
+reaction or thin the actual pair clocks for finite reaction.
+The successful free path stays in the box through its ring, so
+survival of the tag requires that its partner has already died there.
+This implication concerns actual deaths in the original system.
+
+It remains to allow for all candidates. Within distance $N^3$ of the
+origin the expected number at restart is $O(N^3)$ by free domination.
+For more distant starts sum the free probabilities of reaching the
+origin, using the Poisson tail for the number of jumps. The latter
+sum is superexponentially small. A union bound proves the lemma after
+reducing the constants.
+\end{proof}
+
+\subsection{The lower bound on the cost}
+
+Suppose along a sequence $\delta\downarrow0$ the inner lower limit
+in \eqref{eq:exact} is less than $K_0<K<I(a,b)/\sigma^2$.
+For each bias take $t=N^2$ along a sequence witnessing this inequality.
+We may use the events $E_N=\{A_{N^2}(0)>0\}$ in
+Proposition~\ref{prop:rare} with $\cB=K\delta^2$. Indeed, by free
+domination the contribution from $A_{N^2}(0)>N$ is smaller than
+every exponential in $N$, and otherwise the density is at most
+$N\PP(E_N)$ plus this tail.
+
+In the diagonal selection impose the conclusions of
+Lemma~\ref{lem:lastwindow} for all rational $s$ and all $h=\delta q$
+with positive rational $q$ for which
+$c'\min(\delta q,1)r>K\delta^2$. This is legitimate since the
+exceptional events have strictly larger cost. For each fixed
+$s,q$ the inequality holds for all sufficiently small $\delta$.
+
+Apply Lemma~\ref{lem:vanish}. The limiting profile has
+$\tfrac12\|f\|_2^2\le K\sigma^2<I(a,b)$.
+It follows that $u^f$ is nonpositive everywhere on an entire final
+time interval. Indeed a positive value at time $s$ would give the
+admissible input $f(\sqrt s\,\cdot)$ in \eqref{eq:action} of cost
+$\|f\|_2^2/(2\sqrt s)$, which is too small for $s$ sufficiently
+close to one. On this interval the equation reduces to the linear
+heat equation of speed $b$. Its solution is strictly negative at
+every point after the left endpoint since $u^f+1\in L^2(\R)$
+at positive times and the heat kernel is strictly positive.
+
+Fix a rational $s$ strictly inside this interval and a smooth
+$0\le\zeta\le1$ supported in $(-r,r)$ with
+$\langle -u^f(s),\zeta\rangle>2q$ for some positive rational $q$.
+By \eqref{eq:strong} and the signed convergence at time $s$,
+$B^N_s([-r,r])\ge\delta q$ for small $\delta$ and then sufficiently
+large $N$ along the chosen sequences. Hence
+\[
+ \mu([s,1]\times[-Mr,Mr])\ge c\delta q
+\]
+by the closed-set bound for weak convergence. On the other hand
+choose a nonnegative space-time cutoff $\phi$ equal to one on that
+cylinder, compactly supported in space and vanishing up to some
+earlier time within the nonpositive interval. The equation for $A$
+and nonnegative terminal trace give
+\[
+ \int\phi\dd\mu\le
+ \iint A(\phi_s+\tfrac a2\phi_{xx})+\iint J_A\phi_x=o(\delta).
+\]
+Here Lemma~\ref{lem:vanish} gives $(u^f)_+=0$ on the support in the
+limit. The contradiction proves the lower bound on the cost.
+
+\subsection{Attainment by a change of initial law}
+
+Take any smooth compactly supported $f$ admissible in
+\eqref{eq:action}. At site $x$ shift the sign probability by
+$\delta f(x/N)/2$. For Poisson counts use the two new means
+\[
+ \alpha+\frac{\delta\alpha}{\alpha+\beta}f(x/N),
+ \qquad
+ \beta-\frac{\delta\beta}{\alpha+\beta}f(x/N).
+\]
+These are valid laws for all sufficiently small $\delta$. In both
+cases the new mean charge is $\delta(f-1)$ in scaled coordinates.
+
+For fixed such $\delta$ the terminal signed field under this product
+law converges in probability in spatial tests to $\delta u^f(1)$.
+Indeed if convergence of a test failed on a subsequence of positive
+probability, Proposition~\ref{prop:rare} with cost zero would give
+a limit with prescribed initial charge and zero currents. By
+segregation its charge satisfies \eqref{eq:flow}, scaled by $\delta$,
+since $\Psi$ is positively homogeneous. The uniqueness in
+\eqref{eq:flowbound} contradicts failure of convergence.
+A positive test supported on a region where $u^f(1)>0$ therefore
+detects order $N$ surviving $A$ particles with probability tending to
+one at fixed bias.
+
+The log likelihood ratio of the tilted law to the original, divided
+by $N$, converges in tilted probability to the integral of the
+one-site relative entropy by independence and bounded second moments
+on the compact region of change. Taylor expansion of the Bernoulli
+or Poisson entropy gives for that integral
+\[
+ \frac{\delta^2}{2\sigma_\delta^2}\int_{\R} f^2\dd x+O_f(\delta^3).
+\]
+Restricting to the event of typical likelihood and positive terminal
+test gives the same upper bound on
+$\limsup_{N\to\infty} -N^{-1}\log\rho(N^2)$, since the original
+expected count in any fixed scaled interval is $O(N)\rho(N^2)$.
+Divide by $\delta^2$, send $\delta\downarrow0$ and take the infimum
+over $f$. This proves Theorem~\ref{th:small}.
 \Needspace{10\baselineskip}
 \section*{Acknowledgment}
 I asked for work on public conjectures with particular attention to the
@@ -1141,7 +1779,9 @@ outside journals. That choice of scope led here from the balanced
 density estimates to the question of the logarithmic constant away
 from balance. Astra, an AI assistant from OpenAI, identified the
 question, developed the proofs, checked the arguments and calculations
-and drafted the manuscript.
+and drafted the manuscript. The second version adds a compactness
+argument for rare events and the variational formula for the
+one-dimensional coefficient.
 
 \begin{thebibliography}{9}
 \raggedright

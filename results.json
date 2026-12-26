@@ -10,7 +10,7 @@
     "checks": 34304
   },
   "algebra": 19461,
-  "rational": 53765,
+  "rational": 58586,
   "integrals": [
     {
       "alpha": 0.01,
@@ -66,5 +66,38 @@
       "explicitBound": 1.642744179,
       "trapCost": 3.191538243
     }
-  ]
+  ],
+  "extension": {
+    "rationalChecks": 4821,
+    "heat": [
+      {
+        "n": 1,
+        "coefficientAtRateOne": 1.8856180832
+      },
+      {
+        "n": 4,
+        "coefficientAtRateOne": 1.8003477083
+      },
+      {
+        "n": 16,
+        "coefficientAtRateOne": 1.7793907564
+      },
+      {
+        "n": 64,
+        "coefficientAtRateOne": 1.7741856039
+      },
+      {
+        "n": 256,
+        "coefficientAtRateOne": 1.7728866317
+      },
+      {
+        "n": 1024,
+        "coefficientAtRateOne": 1.7725620362
+      },
+      {
+        "n": 4096,
+        "coefficientAtRateOne": 1.7724808966
+      }
+    ]
+  }
 }

@@ -1,0 +1,4 @@
+Trapezoid subintervals: 65536
+Lower integer numerator, denominator 10^9: 377061559
+Upper integer numerator, denominator 10^9: 377061760
+Integral divided by the trap cost is in (0.3770615, 0.3770618).

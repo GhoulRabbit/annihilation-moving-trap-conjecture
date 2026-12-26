@@ -171,5 +171,74 @@ out['algebra'] = algebra()
 out['rational'] = out['algebra'] + out['stopping']['checks']
 out['integrals'] = [cost_check(*v) for v in
     [(0.01,1,1),(0.25,1,1),(0.5,1,1),(0.9,1,1),(1,2,0.25),(1,2,4)]]
-print(json.dumps(out, indent=2))
+# Version 2, equations for the initial cost and the forced flow.
+def extension():
+    from math import comb
+    checks = 0
+    # For a prescribed infinitesimal change z in charge, minimize
+    # the Poisson entropy Hessian over the changes x,y with x-y=z.
+    for i,j,k,l in product(range(1,7),range(1,8),range(-5,6),range(-3,4)):
+        a,b,z,h=F(i,4),F(j,5),F(k,3),F(l,7)
+        x,y = a*z/(a+b)+h, -b*z/(a+b)+h
+        assert x-y == z
+        assert x*x/a+y*y/b == z*z/(a+b)+(1/a+1/b)*h*h
+        p = F(i,7)
+        assert (z/2)**2*(1/p+1/(1-p)) == z*z/(1-(2*p-1)**2)
+        checks += 1
+
+    # Differentiate the products in the weighted current equation.
+    # Each tuple contains a function and its first two spatial derivatives.
+    for i,j,k,l in product(range(1,6),range(-4,5),range(-3,4),range(-2,3)):
+        w,wx,wxx=F(i,7),F(j,3),F(k,5)
+        v,vx,vxx=F(l,7),F(j+k,9),F(j-i,2)
+        t,tx=F(k-l,6),F(j+l,3)
+        r=wx/w
+        rx=wxx/w-r*r
+        z,zx,zxx=w*v,wx*v+w*vx,wxx*v+2*wx*vx+w*vxx
+        rhs=zxx/2-(rx*z+r*zx)-(wx*t+w*tx)+(wxx/w)*z/2+r*w*t
+        assert rhs == w*(vxx/2-tx)
+        checks += 1
+
+    # The lazy nearest-neighbour heat kernel has variance n/2.
+    # At mesh sqrt(2*a/n), the discrete variational value is
+    # sqrt(2*a/n)/(2*sum p_n(j)^2). Its square divided by a is rational.
+    heat=[]
+    for n in (1,4,16,64,256,1024,4096):
+        denom=4**n
+        norm2=F(comb(4*n,2*n),denom**2)
+        if n<=256:
+            assert sum(comb(2*n,k)**2 for k in range(2*n+1)) == comb(4*n,2*n)
+            checks += 1
+        value2 = F(1,2*n)/(norm2**2)
+        # Wallis integral bounds from I_(4n+1) < I_(4n) < I_(4n-1)
+        # give 1 < value2/pi < 1 + 1/(4n). Enclose pi by Machin's formula.
+        def atan(x):
+            low=sum(F((-1)**j,(2*j+1)*x**(2*j+1)) for j in range(14))
+            return low,low+F(1,29*x**29)
+        a0,a1=atan(5)
+        b0,b1=atan(239)
+        assert 16*a1-4*b0 < value2 < (16*a0-4*b1)*(1+F(1,4*n))
+        checks += 1
+        heat.append(dict(n=n, coefficientAtRateOne=round(sqrt(float(value2)),10)))
+    return dict(rationalChecks=checks,heat=heat)
+
+out['extension'] = extension()
+out['rational'] += out['extension']['rationalChecks']
+if __name__=='__main__':
+    import sys
+    if '--verify' in sys.argv:
+        from pathlib import Path
+        import subprocess
+        here=Path(__file__).resolve().parent
+        if not __debug__: raise RuntimeError("Assertions must be enabled")
+        expected=json.loads((here/'results.json').read_text('utf-8-sig'))
+        assert expected == out
+        result=subprocess.check_output([sys.executable,str(here/'cost.py')],text=True)
+        assert result.strip().splitlines()==(here/'cost.txt').read_text('utf-8-sig').strip().splitlines()
+        print('All checks passed.')
+        print('One-label transitions',sum(out['oneParticle'].values()))
+        print('Rational checks',out['rational'])
+        print(result.strip())
+    else:
+        print(json.dumps(out,indent=2))
 
