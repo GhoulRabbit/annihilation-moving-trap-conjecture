@@ -1,0 +1,5 @@
+Interior dual comparison, cases in proof order: [4200, 1330, 1330, 1140]
+Total interior tests, both endpoints per test: 8000
+Initial comparison with binary entropy envelope: 468
+Reflected kernel comparisons: 252
+Orientation entropy comparisons: 55

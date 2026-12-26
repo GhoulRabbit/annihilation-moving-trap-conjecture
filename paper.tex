@@ -49,29 +49,30 @@
 {\fontsize{19bp}{23bp}\selectfont\bfseries The moving-trap conjecture for\\ two-species annihilation\par}
 \vspace{6pt}{\large Zirun Nie\par}
 {\small Qiuzhen College, Tsinghua University\par}
-\vspace{3pt}Version 3.0, 27 December 2026
+\vspace{3pt}Version 4.0, 27 December 2026
 \end{center}
 
 \noindent\textbf{Abstract.}
-The moving-trap conjecture of Drewitz, Gärtner, Ramírez and Sun
-for two-species annihilation holds in all dimensions $d\ge2$ and
-fails in dimension one for every pair of unequal positive Poisson
-intensities. For instantaneous reaction on the line we determine the
-minority decay exponent at every fixed bias. The negative logarithm
-of the density is asymptotic to $\mathcal R\sqrt t$, where $\mathcal R$
-is the least action of a charge path with positive terminal mass
-in some region. We prove a path large deviation principle and show
-how to turn one survivor into a positive density at arbitrarily small
-additional cost. At a two-to-one initial intensity ratio the logarithmic
-cost divided by the trap prediction has limit superior below $0.3770618$.
-In every dimension $d\ge2$ the predicted asymptotic with trap density
-equal to the initial excess $\delta$ holds. On the line we also find
-the exact coefficient of $\delta^2\sqrt t$ as time tends to infinity
-and then $\delta$ tends to zero. For common jump rate $a$ and limiting
-initial charge variance $\sigma^2$ it is $\sqrt{\pi a}/\sigma^2$.
-We allow unequal positive jump rates. The path principle, the comparison
-with traps and the small-bias formula also hold at every fixed finite
-positive reaction rate.
+The moving-trap conjecture of Drewitz, Gärtner, Ramírez and Sun for
+two-species annihilation holds in every dimension $d\ge2$ and
+fails on the line for every pair of unequal positive Poisson
+intensities. On the line at equal jump rates we prove that the
+minority density has negative logarithm asymptotic to
+$\mathcal R\sqrt t$ at every fixed bias, with the same constant
+for all positive reaction rates, including instantaneous annihilation.
+The constant is a minimum of the initial and transport costs of a
+charge evolution. A symmetric minimizer exists. We prove a path
+large deviation principle, turn one survivor into a positive density
+and use polarization of signed transport to handle rapid crossings
+at finite reaction rates. At a two-to-one intensity ratio the cost
+at equal jump rates is less than $0.358141$ times the trap
+prediction. For unequal
+jump rates the exact fixed-bias formula on the line holds for
+instantaneous reaction. We also find the exact coefficient of
+$\delta^2\sqrt t$ on the line as time tends to infinity and then
+the initial excess $\delta$ tends to zero. At common jump rate $a$
+and limiting initial charge variance $\sigma^2$ the coefficient
+is $\sqrt{\pi a}/\sigma^2$.
 
 \section{Minority decay and the excess density}\label{sec:rates}
 
@@ -157,7 +158,14 @@ obtain the limit at every fixed bias,
 \begin{equation}\label{eq:fixedearly}
  -\log\rho(t)\sim\mathcal R\sqrt t\qquad(d=1,\ \kappa=\infty).
 \end{equation}
-The constant in Theorem~\ref{th:fixed} is the least cost of a
+For the Poisson law with $a=b$, Theorem~\ref{th:finite}
+extends \eqref{eq:fixedearly} with the same constant to every
+$\kappa>0$. In this case Corollary~\ref{cor:stationary} gives a
+symmetric minimizing evolution with vanishing trace of the
+majority on the stationary line $x=0$. At a two-to-one Poisson
+intensity ratio with equal speeds, Corollary~\ref{cor:trial}
+improves the bound $0.3770618$ to $0.358141$. The constant in
+Theorem~\ref{th:fixed} is the infimum of the cost of a
 signed density $u$ with some positive charge at time one. With
 $\Psi(u)=au_+-bu_-$ and $\ell$ the initial charge rate function,
 the cost is
@@ -227,6 +235,16 @@ under an approximation to it. We restrict the applied drift by
 the target mass in small cells. The sum of the two absolute charges
 and the difference of the signed charges have a common diffusivity.
 This identity makes the limiting control exact.
+
+At a finite reaction rate a single particle can cross many others
+without reacting. For example, a walk making order $\sqrt t$
+successive jumps in one direction over a time of order $\sqrt t$
+pays a logarithmic cost of precisely the scale under study.
+We allow the position of the survivor to be chosen separately
+in each of many time windows. For equal speeds and Poisson counts,
+Sections~\ref{sec:polar}--\ref{sec:finite} move the resulting regions
+of small majority density to a common centre without increasing the
+cost. The comparison acts on all the times together.
 
 \section{Local estimates after a fixed initial bias}\label{sec:fields}
 
@@ -1268,6 +1286,8 @@ $\sqrt{\pi a}$, independently of the reaction parameter. The two
 inner limits in \eqref{eq:exact} are taken as lower and upper limits
 separately. For instantaneous reaction we will show in
 Theorem~\ref{th:fixed} that the inner limit exists at fixed bias.
+For Poisson counts and equal jump rates Theorem~\ref{th:finite}
+proves the same assertion for every positive reaction rate.
 
 \subsection{The deterministic flow}
 
@@ -2577,6 +2597,799 @@ has no mass in the charge path, so the exclusion of crossings between
 two sets of positive limiting mass in Proposition~\ref{prop:rare}
 does not give the corresponding statement for this particle at
 finite reaction rate.
+
+\section{Polarization of a signed transport problem}\label{sec:polar}
+
+We now take the Poisson initial law and a common speed $c=a=b$.
+We will prove that the constant in Theorem~\ref{th:fixed} then
+holds also at finite reaction rate. The difficulty is a possible
+rapid crossing of a region occupied by the majority. We replace a
+moving sequence of regions having little majority mass by a single
+stationary region. This requires rearranging a whole evolution.
+
+For independent moving traps the relevant comparisons include the
+Wiener sausage inequality of Peres and Sousi~\cite{PS} and the
+rearrangement theorem of Drewitz, Sousi and Sun~\cite{DSS}. In
+our setting each time step cancels the common part of two arrival
+measures. Even the surviving mass in a reflected pair can change
+when one rearranges its two colours. We allow surplus favourable
+charge at each step and recover the exact evolution after solving
+the resulting convex problem.
+
+\subsection{The grid problem}
+
+Use a finite grid $0=t_0<t_1<\cdots<t_n=1$. Let $P_i$ be the
+heat kernel with variance $c(t_{i+1}-t_i)$. A grid evolution
+consists of signed densities $u_i$ and transition kernels $K_{i,C}$
+for each colour $C=A,B$. Write $\epsilon_A=1,\epsilon_B=-1$
+and $U_{i,C}=(\epsilon_C u_i)_+$. Require
+\begin{equation}\label{eq:grid}
+ u_{i+1}=\sum_C\epsilon_C U_{i,C}K_{i,C}.
+\end{equation}
+On the right the two arrival measures are subtracted, so any
+overlap cancels. With $D$ the relative entropy of probabilities,
+the grid cost is
+\begin{equation}\label{eq:gridcost}
+ \int\ell(u_0)\dd x+
+ \sum_{i<n,C}\int U_{i,C}(x)D(K_{i,C}(x,\cdot)\Vert P_i(x,\cdot))\dd x .
+\end{equation}
+Assume finite cost and bounded mass on unit intervals at each time,
+for the absolute value of the charge. We also use disjoint copies
+of the line, with the free kernels acting within each copy and
+costs added.
+
+\begin{lemma}\label{lem:grid}
+The values of any evolution of finite action \eqref{eq:dynact}
+on the grid admit kernels in \eqref{eq:grid} with grid cost at most
+the action.
+\end{lemma}
+
+\begin{proof}
+For one step $[s,t]$ and colour $U$, take the desired arrival measure
+to be
+\[
+ \xi=U(t)+\int_{(s,t]} P_{t-r}^*\,\mu(\dd r,\cdot),
+\]
+where $P_v$ in this display denotes the heat semigroup of speed
+$c$. The two extra terms cancel in the charge. For a smooth compact
+test $f$ use $g(r)=\log P_{t-r}e^f$ in \eqref{eq:euler}. The equation
+$g_r+\tfrac c2 g_{xx}=-\tfrac c2 g_x^2$, Young's inequality and
+$g(r)\ge P_{t-r}f$ give
+\[
+ \langle \xi,f\rangle-\langle U(s),\log P_{t-s} e^f\rangle
+ \le \int_s^t\!\int J_U^2/(2cU) .
+\]
+Cutoffs are justified by the Gaussian decay outside the support,
+the mass and current bounds, and finiteness of the loss measure.
+
+We give the entropy duality details used here and below. With
+prescribed nonnegative source $m$ of bounded mass per unit interval
+and a fixed Gaussian step $P$, the plans $m(\dd x)K(x,\dd y)$
+with $\int D(K\Vert P)\dd m\le L$ form a compact set for local weak
+convergence, with both marginals continuous. Indeed on bounded
+starting intervals entropy gives tightness in the destination.
+For a bounded destination interval $F$, the mass sent there from
+$|x|>R$ is at most
+\[
+ \frac{1}{q}\left(L+(e^q-1)\int_{|x|>R} P(x,F)m(\dd x)\right)
+\]
+for any $q>0$. Send $R$ and then $q$ to infinity. Lower
+semicontinuity follows by taking the supremum of
+\[
+ \int f(x,y)m(\dd x)K(x,\dd y)
+      -\int \log\int e^{f(x,y)}P(x,\dd y)\,m(\dd x)
+\]
+over continuous compact tests. This expression for conditional
+entropy follows by truncating the log density, first on bounded
+starting intervals, then using approximation by continuous functions.
+These arguments also allow variable sources dominated by a fixed
+measure $m$, with the actual source used in both terms. They work
+on half-lines and on finitely many copies as well.
+
+If the desired arrival were impossible within a given cost, separate
+the point consisting of that arrival and cost from the closed
+convex epigraph of attainable arrival and cost. We use the weak
+topology of integration against continuous compact tests on the
+marginals. Compact sublevels prove closedness. The multiplier of
+cost can be taken strictly positive, since if zero it can be
+increased slightly while retaining strict separation by
+nonnegativity of cost. After normalization this would contradict
+the displayed inequality for some $f$, by exponential tilting of
+$P$ with $f(y)$. Continuous compact tests follow by uniform
+approximation. This proves the lemma, including attainment at the
+budget. Equivalently one can separate on finitely many tests and
+then use compactness.
+\end{proof}
+
+\subsection{Two-point comparison}
+
+Pair points by reflection in a fixed point of the line, choosing
+one half-line as the preferred side. We also allow pairing identical
+points in two copies of the line with one preferred copy. Denote
+the preferred and other members of each pair by $+$ and $-$.
+Their common coordinate $x$ is the distance from the reflection
+point or the coordinate in the copy. For any signed density define
+its pair sum and difference by $S=u^++u^-$, $V=u^+-u^-$, where
+superscripts here label sides.
+
+\begin{proposition}\label{prop:polar}
+There is a grid evolution of no greater cost with the same pair
+sums and with pair differences at least $|V|$ at every time.
+In particular on the preferred side its $B$ density is at most
+the smaller of the two original $B$ densities, pointwise almost
+everywhere.
+\end{proposition}
+
+\begin{proof}
+Orient each colour so that the favourable side is the physical
+$+$ side for $A$ and the physical $-$ side for $B$. A unit of
+either colour on its favourable side contributes $+1$ to the pair
+difference. Let $m_C$ be the sum of the two masses of colour $C$
+at a given pair and time, and put $M_0=m_A+m_B$. In this proof
+the dependence of node variables on $i,x$ is suppressed. We have
+\[
+ M_0=\max(|S|,|V|),\qquad S=m_A-m_B .
+\]
+The reference transition to the same orientation or the opposite
+one has respective densities $p(x,y)\ge q(x,y)$, by reflection of
+the Gaussian kernel. For two copies $q=0$.
+
+First relax the equations. Preserve the prescribed $m_C$ at
+each node and choose a source difference $d$ with
+\[
+ |V|\le d\le M_0.
+\]
+If there is only one colour, its two orientation masses are
+$(M_0+d)/2,(M_0-d)/2$. If both occur, $d=M_0$ and each is
+entirely favourable. Thus all source masses depend affinely on
+$d$. At every node after time zero the incoming signed sum must
+equal $S$, and the incoming difference need only be \emph{at least}
+$d$. Use \eqref{eq:gridcost} for these sources and their outgoing
+kernels. The initial cost at a node is
+\[
+ C_0(d)=\ell((S+d)/2)+\ell((S-d)/2).
+\]
+We show the relaxed cost is at most the original cost $I$.
+
+For every node after time zero let $\theta$ be a real multiplier
+for the signed sum and $\lambda\ge0$ a multiplier for the difference,
+both continuous and compactly supported in the pair coordinate.
+It suffices to show that the supremum, over the indicated sources
+and arbitrary transition kernels, of
+\begin{equation}\label{eq:pay}
+ \sum_{i=1}^n\int\{\theta(S_{\rm in}-S)+
+                  \lambda(V_{\rm in}-d)\}\dd x
+            -\text{cost}
+\end{equation}
+is at least $-I$. Indeed failure of feasibility
+would give a strict separating inequality in the opposite direction.
+Use the epigraph argument of Lemma~\ref{lem:grid}, allowing arbitrary
+nonnegative slack subtracted from $V_{\rm in}-d$. Closedness follows
+from the same compact sublevels, since the sources are dominated
+by $M_0$, their constraints are weakly closed, and the convex
+initial integral is lower semicontinuous. In a converging family
+with bounded cost the slack measures are locally bounded by the
+incoming masses and the tested differences. The sign of the slack
+forces the indicated sign of $\lambda$.
+
+At a source the optimized contributions of a unit particle in
+favourable and unfavourable orientation to the next-time reward
+minus its transition entropy are the two log partition functions
+$g_C+b_C,g_C-b_C$. Explicitly their exponentials are
+\begin{equation}\label{eq:pairz}
+ \int e^{\epsilon_C\theta(y)}
+       \big(p(x,y)e^{\pm\lambda(y)}+q(x,y)e^{\mp\lambda(y)}\big)
+       \dd y .
+\end{equation}
+In this formula the potentials are at the next time. In particular
+$b_C\ge0$. Use $g_C=b_C=0$ at the terminal time. This optimization
+follows by exponential tilting and separates over all sources.
+The log partition functions are bounded with Gaussian tails and
+the tilted kernels have finite integrated entropy.
+
+We compare \eqref{eq:pay} to the original evolution tested with
+other, possibly signed, multipliers $\theta',\lambda'$. Construct
+them backwards in time so that
+\begin{equation}\label{eq:dualpair}
+ |\lambda'|\le\lambda,\qquad
+ |\theta'-\theta|\le L(\lambda)-L(\lambda'),\qquad
+ L(r)=\log\cosh r .
+\end{equation}
+These inequalities imply for the corresponding primed log
+partition functions that
+\begin{equation}\label{eq:dualstep}
+ g'_C+L(b'_C)\le g_C+L(b_C),\qquad
+ g'_C+|b'_C|\le g_C+b_C.
+\end{equation}
+For the first compare the sums of the two exponentials in
+\eqref{eq:pairz}. For the second write the integrand as
+$2q e^{\epsilon_C\theta}\cosh\lambda+
+ (p-q)e^{\epsilon_C\theta\pm\lambda}$.
+Use $L(\lambda)-L(\lambda')\le\lambda-|\lambda'|$.
+
+At each node after time zero we show that the optimized local
+contribution with $d\in[|V|,M_0]$ dominates the contribution with
+the original source masses and the primed potentials, even with
+optimized outgoing kernels on the latter side. If both colours
+occur, take $\theta'=\theta$ and
+$\lambda'=\sgn(V)\lambda$. Then $\lambda' V=\lambda M_0$ and
+\eqref{eq:dualstep} proves the comparison. At a zero node take
+$\theta'=\theta,\lambda'=0$.
+
+For a single colour suppress $C$ and put $z=|b'|$. Set
+\[
+ l=\lambda-\min\{(\lambda-z)_+,(b-z)_+\},\quad
+ \Delta=L(\lambda)-L(l),\quad
+ \theta'=\theta+\epsilon_C\Delta .
+\]
+Take $\lambda'$ of magnitude $l$ and sign equal to that of $V$,
+either sign when $V=0$. Conditions \eqref{eq:dualpair} hold.
+Dividing by $M_0$ and putting $r=|V|/M_0$ reduces the comparison to
+\begin{equation}\label{eq:dualalg}
+ g'-g-\Delta+r(z-l)
+   \le\max_{r\le s\le1}s(b-\lambda).
+\end{equation}
+If $z\ge b$, use $l=\lambda$, $g'-g\le b-z$ and
+$b-z+r(z-\lambda)\le r(b-\lambda)$.
+If $z<b$ and $\lambda\le z$, the same bound and $r\le1$ apply.
+If $z<\lambda\le b$, then $l=z$ and the left side is at most
+$L(b)-L(\lambda)\le b-\lambda$. Finally if $z<b<\lambda$,
+$l=\lambda-b+z$ and convexity gives
+$\Delta\ge L(b)-L(z)\ge g'-g$. This proves \eqref{eq:dualalg}.
+All primed multipliers are bounded measurable with compact support,
+which suffices for testing the original evolution.
+
+At time zero there is no incoming constraint. For two colours
+the two initial costs are equal since the charges are merely
+interchanged, and \eqref{eq:dualstep} applies. For one colour
+we must check
+\begin{equation}\label{eq:dualinit}
+ \max_{r\le s\le1}\{s b-C_0(M_0s)/M_0\}
+ \ge g'-g+r z-C_0(M_0 r)/M_0 .
+\end{equation}
+If $z\ge b$, take $s=r$ and use $g'-g\le b-z$. For $z<b$ use
+the Poisson formula
+\[
+ \ell''(y)=1/\sqrt{y^2+4\alpha\beta}\le1/|y|,
+ \qquad C_0'(M_0s)\le\operatorname{arctanh}(s)
+     \quad(0\le s<1).
+\]
+The second inequality follows by integrating the first between
+the two same-sign charges. As the argument $b$ increases from $z$
+to its given value, a maximizer in \eqref{eq:dualinit} is at least
+$\tanh b$ at the current argument. Thus the maximum increases by
+at least $L(b)-L(z)$, by integrating its almost-everywhere derivative.
+This proves the inequality by \eqref{eq:dualstep}. Equivalently
+use $s=\max(r,\tanh b)$ and the derivative bound.
+All local choices are measurable. The extra initial cost in this
+last choice is integrable by the same derivative bound and the
+Gaussian tails of $b$.
+
+Summing the comparisons proves the required bound on
+\eqref{eq:pay}. For the original sources and kernels the primed
+constraint terms sum to zero, since a cancelled pair contributes
+zero to both the sum and the difference. Hence the relaxed problem
+has a solution of cost at most $I$.
+
+
+We finish by removing the slack. Suppose at some time the actual
+incoming charge has the prescribed pair sum and a difference at
+least the planned $d$. This holds initially by taking the chosen
+initial sources. At each node the change from the planned sources
+after cancellation consists of moving some mass of one colour
+from unfavourable to favourable orientation and, if necessary,
+adding equal masses of the two favourable colours. Indeed increasing
+$d$ at fixed $S$ first moves mass to the favourable side until
+only one orientation remains, then adds a favourable pair.
+
+Retain the planned kernels on unchanged masses. For the moved
+mass keep its planned radial destination law and change its
+conditional probability $p_0$ of favourable arrival to
+$\max(p_0,1-p_0)$. The radial reference law is unchanged. The
+reference probability for the old orientation is $q/(p+q)\le1/2$
+and for the new orientation is $p/(p+q)\ge1/2$. Consequently the
+conditional entropy cannot increase, by reflection if $p_0\le1/2$
+and by comparison of the two Bernoulli likelihoods otherwise.
+The statement includes $q=0$ by the finite-cost condition.
+Send any additional pair by the free kernels. They give zero
+signed sum at each destination because the speeds are equal,
+and a nonnegative difference because $p\ge q$. Mixing kernels
+on the same source can only decrease cost. These operations
+preserve the next pair sums and can only increase the incoming
+differences. Induction gives \eqref{eq:grid} at no additional
+cost. The mass bounds per unit interval persist at each step,
+by the tail estimate in Lemma~\ref{lem:grid} and finite grid length.
+\end{proof}
+
+\section{Fine grids and a stationary line}\label{sec:gridlimit}
+
+In this section $t_i=i/n$ and $r_n=\gamma/\sqrt n$ with fixed
+$\gamma>0$. We first establish compactness without a spatial
+constraint, then use a small-mass condition on the grid.
+
+\begin{proposition}\label{prop:gridlimit}
+Suppose the grid costs on a single line are bounded above by $L$ as
+$n\to\infty$. Along a subsequence there is a charge evolution $u$
+of action at most $L$ to which the step functions
+$u_{\lfloor ns\rfloor}$ converge in local space-time $L^1$.
+If moreover, with a fixed $C_1$,
+\begin{equation}\label{eq:gridsmall}
+ \sum_{i=1}^{n-1}
+ \min\left\{r_n,\int_{-r_n}^{r_n}(u_i)_-\dd x\right\}\le C_1,
+\end{equation}
+then its negative part $B$ satisfies
+\begin{equation}\label{eq:zerotrace}
+ \lim_{r\downarrow0}\frac{1}{2r}
+       \int_0^1\!\int_{-r}^r B(s,x)\dd x\dd s=0 .
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+We construct path measures rather than random particle systems.
+Use the two initial Poisson intensities tilted to give charge $u_0$
+as in Section~\ref{sec:control}. Mark as dead at zero the common
+amount, using a survival probability for each colour given the
+starting position. From each live position at time $t_i$ use
+$K_{i,C}$ for the endpoint and the ordinary Brownian bridge of
+speed $c$ in between. At each subsequent grid time mark the common
+arrival mass as dead, again using survival probabilities given
+the position. Thus the live measures just after cancellation are
+precisely $U_{i,C}$. Continue after the first death by ordinary
+Brownian motion, and write $\tau=\infty$ for the surviving paths.
+The resulting marked measures are denoted by $M_{n,C}$ and their
+free marginals by $\nu_{n,C}$.
+
+The reference measures are the homogeneous Brownian measures $P_C$
+of Section~\ref{sec:rare}, with the same conditional marking rule at
+the grid times and ordinary Brownian steps throughout. In particular
+the death mark is a stopping time after including independent
+uniform variables for the decisions. The sum of the relative
+entropies of the two marked measures with respect to these references
+is exactly the grid cost, using the entropy of measures
+\[
+ \mathfrak H(\nu\mid P)=\int(f\log f-f+1)\dd P,\qquad f=d\nu/dP .
+\]
+This follows by conditioning on the starting position and the
+successive steps. The two initial entropy integrands sum to
+$\ell(u_0)$, only live steps pay conditional entropy, and the
+bridges and marking rules contribute zero. One can first restrict
+the starting position to bounded intervals and then increase them.
+Projection to the free paths can only decrease entropy.
+
+As in Section~\ref{sec:rare}, take weak limits of $HM_{n,C}$ and
+divide by $H$. The free marginals of the limits satisfy the same
+entropy bounds. Their live measures have the unit mass and weighted
+square integrability bounds of that section. The limiting charges
+are continuous in $\cX$ by the stopped-position argument, because
+each death has the same location measure for the two colours.
+Also at each time in each grid evolution the difference of the
+\emph{free} measures equals the charge. Indeed the extensions
+after every death have a common heat kernel. This is where equality
+of the speeds is important.
+
+\paragraph{Strong convergence at grid times.}
+Suppress the colour and let $f_{n,i}$ be the free density at $t_i$.
+Let $e_{n,i}$ be the conditional entropy cost on step $i$ in the
+marked construction, so $\sum_i e_{n,i}\le L$. For $k\le i$ the
+entropy of $f_{n,i}$ relative to $P_{k/n}^* f_{n,i-k}$ is at most
+$\sum_{j=i-k}^{i-1}e_{n,j}$. In fact start with the same joint
+past at $t_{i-k}$ and replace the subsequent steps by Brownian
+ones with the same marking rules, then project to the endpoint.
+Here $P_s$ is the speed-$c$ heat semigroup. Both masses on a
+bounded interval $I$ are uniformly bounded. The inequality
+$(z-1)^2\le2(z+1)(z\log z-z+1)$ thus gives
+\[
+ \frac1n\sum_{i=k}^{n-1}
+ \|f_{n,i}-P_{k/n}^* f_{n,i-k}\|_{L^1(I)}
+ \le C_I\sqrt{kL/n}.
+\]
+Take $k=\lfloor n h\rfloor$ for fixed $0<h<1$.
+For $s>h$ the smoothed densities with $i=\lfloor ns\rfloor$
+converge locally in space to $P_h^* f(s-h)$, with $f$ the free
+density of the limiting measure. This follows by weak convergence
+of the weighted path measures, continuity of path evaluation
+at converging times, and the uniform unit mass bound for the
+Gaussian tails. The smoothed densities are locally bounded for
+fixed $h$. Letting $h\downarrow0$ gives local space-time $L^1$
+convergence of the step densities to $f$ by continuity of
+translations and spatial heat approximation. The omitted initial
+time interval has uniformly small mass.
+
+Taking differences shows the asserted strong convergence of the
+step charges. Their positive and negative parts converge strongly
+as well. They are the limiting live densities almost everywhere.
+Indeed evaluating paths and their live indicators at the preceding
+grid time gives the same occupation limit, by path continuity
+and the fact that a single mark changes the indicator at only
+one time. In particular there is segregation almost everywhere.
+
+\paragraph{Traces and action.}
+Any finite submeasure of an absolutely continuous Brownian path
+law has one-time densities continuous in $L^1$ as functions of
+time. To see this, approximate its density relative to stationary
+Brownian measure by bounded continuous cylinder functions with
+compact starting support. For these functions the assertion follows
+from the heat kernels and strong continuity of the heat semigroup
+in $L^1$, also across the finitely many cylinder times. The
+approximation error bounds the error of every marginal.
+Locally the same assertion holds after restricting to paths visiting
+a fixed compact interval, a finite measure. At $s>0$ apply it to the
+submeasure with $\tau\ge s$. The live densities just before $s$
+then converge locally in $L^1$ to its density at $s$, since the
+mass of intermediate deaths near $s$ from the left tends to zero.
+The two limits are disjoint by almost-everywhere segregation.
+They cannot contain a common nonzero death measure at $s$. This
+proves absence of positive-time atoms. Using paths with $\tau>s$
+gives right continuity, including at zero. Thus the required traces
+and segregation hold throughout.
+
+To recover the action, for each colour test the marked entropy
+with
+\[
+ \epsilon_C q(X_0)+\phi(m,X_m)-\phi(0,X_0)
+ -\int_0^m\!\big(\phi_s+\tfrac c2\phi_{xx}
+                     +\tfrac c2\phi_x^2\big)(s,X_s)\dd s,
+ \qquad m=\min(\tau,1),
+\]
+using a common initial test $q$ and separate smooth compact tests
+$\phi$. Under the reference measure the conditional mean of the
+exponential given $X_0$ is $e^{\epsilon_C q(X_0)}$ by the stopped
+Brownian exponential martingale. These test functions divided by
+$H$ are bounded and continuous. Use the entropy inequality and
+pass to the limit. Maximizing the resulting joint bound as in
+Section~\ref{sec:ldp} gives the equations, finite positive-time
+loss and total action at most $L$.
+
+\paragraph{Occupation at the origin.}
+Write $L_t(X)$ for the density at zero of Brownian occupation time
+up to $t$ with respect to space, so the usual semimartingale local
+time is $cL_t$. For any fixed $0<t<1$ put
+\[
+ Z_{n,t}=\frac1n\sum_{1\le i\le nt}
+       \frac{\ind_{\{|X_{i/n}|\le r_n\}}}{2r_n}.
+\]
+Under Brownian measure with Lebesgue initial measure,
+$Z_{n,t}\to L_t$ in $L^2$. Here is the second moment argument.
+Write $g_r=\ind_{[-r,r]}/(2r)$. For $s<s'$ the product integral
+of $g_r(X_s)$ and $g_{r'}(X_{s'})$ equals
+$\langle g_r,P_{s'-s}g_{r'}\rangle$, bounded by
+$C(s'-s)^{-1/2}$ and tending to the heat kernel at zero as the
+widths decrease. In the discrete square the equal-time contribution
+is $O((nr_n)^{-1})$. Both the double sum off the diagonal and the
+mixed sum and integral with continuous occupation therefore converge
+to the same double integral as the continuous square, since lags
+below $h$ cost $O(\sqrt h)$ off the diagonal. This proves the
+claim, using the continuous Brownian occupation density formula.
+
+Omit first the indices in \eqref{eq:gridsmall} for which the
+integral is at least $r_n$. There are at most $C_1/r_n$ such
+indices. Their contribution to $Z_{n,t}$ tends to zero in
+$L^1$ of the Brownian reference measure by stationarity. For
+the remaining sum its integral on $\{\tau>t\}$ under $M_{n,B}$
+is at most $C_1/(2nr_n)$ by \eqref{eq:gridsmall}. Sets of free
+paths of vanishing reference measure have vanishing mass uniformly
+under $\nu_{n,B}$ by the entropy bound. It follows that for every
+$\epsilon>0$,
+\[
+ M_{n,B}\{\tau>t,\ L_t>\epsilon\}\longrightarrow0.
+\]
+This also holds for the limit measure in the sense that the
+corresponding mass there is zero. Indeed approximate the free path
+event in reference measure by bounded continuous tests between
+zero and one with bounded starting support. The errors transfer
+uniformly by entropy and the mark has no atom at $t$. The event
+has finite reference mass by the first moment of $L_t$.
+
+Use rational $t$ and continuity of local time. Almost every limiting
+$B$ path has $L_m=0$, and hence does not hit zero before $m$,
+by the strong Markov property and immediate increase of Brownian
+local time from zero. To deduce \eqref{eq:zerotrace}, the full
+occupation averages $\int_0^1 g_r(X_s)\dd s$ are uniformly
+integrable under the limiting free measure. In fact under the
+reference law the integral of the exponential of $q$ times this
+average minus one is uniformly bounded for every $q>0$. In its
+power series order the times, integrate the first density by
+stationarity and bound each succeeding transition by $C$ times
+the inverse square root of the time gap. The resulting series
+is bounded by
+$\sum_{k\ge1} (C'q)^k/\Gamma(1+(k+1)/2)$.
+The entropy inequality on tails, first at fixed $q$ and then with
+$q$ arbitrarily large, proves the required uniform integrability.
+For $r\le1$ these averages vanish off the set of paths visiting
+$[-1,1]$, of finite measure. The mass of such paths starting
+outside $[-R,R]$ tends to zero by the Brownian maximum bound
+and the entropy inequality. Integrate the stopped occupation averages, which tend
+to $L_m=0$, to get \eqref{eq:zerotrace}.
+\end{proof}
+
+\section{The exponent at finite reaction rates}\label{sec:finite}
+
+\begin{theorem}\label{th:finite}
+For the Poisson law in dimension one with $0<\alpha<\beta$ and
+$a=b>0$, at every fixed reaction rate $0<\kappa\le\infty$,
+\[
+ \lim_{t\to\infty}\frac{-\log\rho(t)}{\sqrt t}=\mathcal R .
+\]
+In particular, the value at every finite positive reaction rate
+equals the value for instantaneous annihilation.
+\end{theorem}
+
+\begin{proof}
+By Theorem~\ref{th:fixed} it suffices to prove
+$\mathcal R\le L$ for
+$L=\liminf_{N\to\infty}-N^{-1}\log\rho(N^2)$ at a fixed finite
+positive rate. We first extract the grid constraints forced by
+a surviving tag. The location of this tag is allowed to change
+arbitrarily between successive windows.
+
+\paragraph{A sequence of windows.}
+Along a sequence attaining $L$ choose a label initially at the
+origin whose survival through $N^2$ has cost at most $L$, with the
+label allowed to depend deterministically on $N$. Indeed the
+expected number of surviving labels from the origin is $\rho(N^2)$
+by translation invariance. Truncating the initial number at $N$
+costs a superexponentially small error in this expectation, so
+one of the first $N$ labels suffices.
+
+Fix $n\ge2$ and write $t_i=i/n$, $r=1/\sqrt{2n}$. For each
+$i=1,\ldots,n-1$ prescribe a possible position $Ny_i$ of the
+tag at the \emph{end} of $[t_i,t_{i+1}]$. Put
+\[
+ d_i=\min\{\lfloor rN\rfloor,
+      N B^N_{t_i}([y_i-r,y_i+r])\},\qquad
+ D_i=N\mu^N([t_i,t_{i+1}]\times[y_i-Mr,y_i+Mr]).
+\]
+Given the history at $t_i$, the conditional probability of
+simultaneous survival of the tag through this window, the prescribed
+endpoint and $D_i<c_1d_i$ is at most
+\begin{equation}\label{eq:gridbad}
+ C\exp(-c_2 d_i)
+\end{equation}
+for fixed positive constants independent of $n$ and the positions,
+when $N$ is sufficiently large for $n$. This is the test of
+Lemma~\ref{lem:lastwindow} before the union over candidates.
+In the first half of the window put the free continuations of
+any $d_i$ of the nearby $B$ particles through the transition in
+that proof. In the second half the exceptional probability for
+the tag with the given endpoint is at most $C e^{-c_3rN}$,
+regardless of its starting position. On the complement, conditional
+on the tag path, each of the $d_i$ tests has probability bounded
+below of success, independently over the free continuations and
+pair clocks. On survival each success costs a distinct death in
+the indicated box. Chernoff's bound and $d_i\le rN$ give
+\eqref{eq:gridbad}.
+
+Call the indices with $D_i<c_1d_i$ bad. For fixed endpoints and
+any given subset of indices, iterate \eqref{eq:gridbad} using
+that $d_i$ is known at the start of its window. The probability
+of survival with these endpoints, all the specified indices bad,
+and their $d_i$ summing to at least $KN$, is bounded by
+$\max(1,C)^n e^{-c_2 KN}$. This follows also by inserting
+$e^{c_2d_i}$ at each specified step before conditioning.
+The tag has at most $N^3$ jumps except with superexponentially
+small probability. For fixed $n$ the number of endpoint lists in
+this range and choices of subsets is polynomial in $N$. Taking
+$c_2 K>L+1$, we may therefore choose a deterministic endpoint list
+and a deterministic set of bad indices, possibly depending on $N$,
+on events of cost at most $L$ such that
+\begin{equation}\label{eq:badtotal}
+ \sum_{\rm bad} d_i\le KN,\qquad
+ \sum_{\rm good} d_i\le c_1^{-1}\sum_{\rm good}D_i .
+\end{equation}
+
+\paragraph{Separated spatial regions.}
+Pass to a subsequence with a fixed set of bad indices and with
+each difference $y_i-y_j$ converging in the extended real line.
+Group the indices with bounded differences. For each group choose
+one of its centres as origin and take limits in that translated
+frame. Denote the group of $i$ by $l(i)$ and its limiting coordinate
+there by $x_i$.
+
+Apply the upper-bound extraction in Theorem~\ref{th:ldp}
+simultaneously in these finitely many frames to the events just
+chosen. This gives charge evolutions $u^l$ with
+\begin{equation}\label{eq:splitbudget}
+ \sum_l\cI(u^l)\le L .
+\end{equation}
+Indeed the tightness and segregation arguments apply separately by
+translation. For the joint budget add the translated initial and
+jump tests before passing to the limit. Their spatial supports,
+even enlarged by one lattice step, are eventually disjoint. Thus
+both log moments and jump compensators add, and one joint budget
+bounds the sum of the suprema. In particular the sum of all
+positive-time loss masses is bounded by $C_\delta L$ by the initial
+positive-mass estimate in Section~\ref{sec:ldp}.
+
+At each $t_i>0$ the live counts in the translated intervals converge
+to the corresponding mass of $(u^{l(i)}(t_i))_-$ since there are
+no positive-time atoms of deaths and spatial densities exist.
+The upper limits of $D_i/N$ are bounded by the limiting loss
+measures of the indicated closed boxes. The time intervals have
+disjoint interiors, so these bounds sum to at most $C_\delta L$.
+We conclude from \eqref{eq:badtotal} that
+\[
+ \sum_{i=1}^{n-1}\min\left\{r,
+       \int_{x_i-r}^{x_i+r}(u^{l(i)}(t_i,x))_-\dd x\right\}
+       \le K+c_1^{-1}C_\delta L .
+\]
+In particular this bound is independent of the number of groups
+and of $n$.
+
+\paragraph{Rearrangement.}
+By Lemma~\ref{lem:grid}, take the grid values of these evolutions
+on separate copies of the line at total cost at most $L$.
+Apply Proposition~\ref{prop:polar} to pair each further copy in
+turn with the first, preferring the first copy. Discard the other
+copies. Their costs are nonnegative. We have retained the small
+negative-mass bounds at all the indicated centres on a single line.
+For every $i$ with $|x_i|>2r/3$ now polarize about $x_i/2$,
+preferring the side containing zero. The interval $[-r/3,r/3]$
+lies in the preferred half and its reflection lies inside
+$[x_i-r,x_i+r]$. Already obtained bounds on the central interval
+can only improve in later steps. For $|x_i|\le2r/3$ the indicated
+original interval already contains the central one. Thus we obtain
+\eqref{eq:gridsmall} with $r_n=r/3$, at cost at most $L$.
+Proposition~\ref{prop:gridlimit} gives a path $u$ of action at
+most $L$ satisfying \eqref{eq:zerotrace}.
+
+\paragraph{A passage for immediate reaction.}
+Use the open-set bound of Theorem~\ref{th:ldp} now for the
+instantaneous model. There is a sequence of events of cost at
+most $L$ with $Y^N\to u$ on the events, by taking shrinking
+balls along a diagonal sequence. Apply the marked extraction with
+the neighborhood property of Section~\ref{sec:amplify}. Its limiting
+negative density is necessarily $B=u_-$. In this new marked law
+the mean of the $B$ occupation average in \eqref{eq:zerotrace}
+is its displayed integral. Fatou's lemma and Brownian absolute
+continuity therefore give $L_{\min(\tau,1)}=0$ for almost every
+$B$ path. Thus these paths can meet the stationary line $x=0$
+only at death, apart from a null set. The terminal position of
+a survivor has a density, so creates no extra contact there.
+
+The tube construction and modification of Section~\ref{sec:amplify}
+now apply with $K=[0,1]\times\{0\}$. Once the contact property and
+neighborhood cost are available that argument no longer needs an
+original surviving tag. It gives, for every $\eta>0$, a positive
+terminal pairing bounded away from zero at cost at most $L+\eta$
+on a subsequence. The same closed-set argument as in
+Theorem~\ref{th:fixed} gives $\mathcal R\le L+\eta$. This proves
+the theorem.
+\end{proof}
+
+\subsection{A symmetric minimizing evolution}
+
+The strict positivity in \eqref{eq:fixed} gives an open terminal
+condition. In the present case we can replace it with a condition
+along the stationary line and obtain an actual minimum.
+
+\begin{corollary}\label{cor:stationary}
+Under the assumptions of Theorem~\ref{th:finite},
+\[
+ \mathcal R=\min\{\cI(u): u_-\text{ satisfies }\eqref{eq:zerotrace}\}.
+\]
+There is a minimizer for which at every time the charge has an
+even density nonincreasing in $|x|$ for $x\ne0$, with limit
+$-\delta$ at infinity.
+\end{corollary}
+
+\begin{proof}
+The last paragraph of the proof of Theorem~\ref{th:finite} gives
+$\mathcal R\le\cI(u)$ for every competitor of finite cost. The
+construction there gives grid evolutions of cost at most
+$\mathcal R$ satisfying \eqref{eq:gridsmall} with fixed
+$\gamma,C_1$. Among all such evolutions for each $n$ choose one
+within $1/n$ of the supremum of
+\[
+ \frac1n\sum_{i=0}^{n-1}\int_{\R}\omega(x)u_i(x)\dd x .
+\]
+The supremum is bounded uniformly by the unit mass estimates from
+the free path entropy in Proposition~\ref{prop:gridlimit}. That
+proposition gives a subsequential limit of cost $\mathcal R$
+satisfying the trace condition.
+
+Fix $y>0$. For all large $n$ polarize about $y$ preferring the
+left half-line. This preserves the cost and small-mass upper bounds
+since $r_n<y$. The increase of the functional is at least
+\[
+ \frac1n\sum_{i=0}^{n-1}\int_{x<y}
+ (\omega(x)-\omega(2y-x))(u_i(2y-x)-u_i(x))_+\dd x .
+\]
+It is at most $1/n$. Local strong convergence and strict decrease
+of the weight in $|x|$ give $u(s,x)\ge u(s,2y-x)$ almost everywhere
+for $x<y$. For $y<0$ use the reflected inequality. For each
+rational $y\ne0$ the inequalities pass to every time by testing
+against continuous compactly supported nonnegative functions
+and using the weak traces. Translation continuity in local $L^1$
+then gives all nonzero $y$, and the two limits as $y\to0$ give
+symmetry. The resulting reflection inequalities imply monotonicity
+on the positive half-line, for instance by comparing averages at
+two Lebesgue points reflected into one another. The large-interval
+test of Section~\ref{sec:amplify}, used at any time and with both
+signs for the initial test, gives mean charge tending to $-\delta$
+on dilated intervals. Monotonicity gives the claimed limit.
+\end{proof}
+
+\subsection{A two-stage bound at a two-to-one ratio}
+
+For equal jump rates the stationary variational formula improves
+the numerical bound in Section~\ref{sec:tilt}. A favourable initial
+profile can leave some minority particles near zero for a positive
+fraction of the time. We then need to keep the majority out only
+for the remaining time.
+
+\begin{corollary}\label{cor:trial}
+For Poisson intensities $\beta=2\alpha$ and common jump rate
+$c>0$, at every $0<\kappa\le\infty$,
+\[
+ \lim_{t\to\infty}\frac{\log\rho(t)}{\log S_\delta(t)}
+     =\frac{\mathcal R}{\delta\sqrt{8c/\pi}}<0.358141 .
+\]
+\end{corollary}
+
+\begin{proof}
+Scale space by $\sqrt c$ and densities by $\beta$, taking
+$c=\beta=1$, $\alpha=\delta=1/2$. Indeed under the inverse change
+the charge, current and loss per unit length scale by
+$\beta,\beta\sqrt c,\beta$, respectively, and both the action and
+the trap prediction scale by $\beta\sqrt c$.
+Set $s=17/25$, $v=9/10$, $w=v+s$, $T=1-s$ and take
+\[
+ u(t,x)=-\tfrac12+\tfrac12\sqrt{w/(v+t)}
+                 \exp\{-x^2/(2(v+t))\},\quad 0\le t\le s .
+\]
+This is unforced heat evolution. Its two parts satisfy
+\eqref{eq:euler} with zero currents and common nonnegative loss,
+by convex approximation to the positive and negative parts or
+direct differentiation. The loss is finite by integration of the
+positive part. The centre stays positive until $s$, when only
+$B$ remains with density $b_0(x)=(1-e^{-x^2/(2w)})/2$.
+
+For the last interval use Brownian motion from each $x\ne0$
+conditioned to avoid zero up to time $T$. With
+$p(y)=\sqrt{2/\pi}\int_0^y e^{-z^2/2}\dd z$, the probability
+of this condition is $p(|x|/\sqrt T)$ by reflection. Thus the
+motion has total relative entropy
+$\int b_0(x)(-\log p(|x|/\sqrt T))\dd x$ relative to free motion
+with the same starts. This is finite by the quadratic vanishing
+of $b_0$ and the Gaussian tail. The resulting one-colour flow,
+with $A=0$ and no further loss, has current cost at most this
+entropy by the stopped exponential test of
+Proposition~\ref{prop:gridlimit} without stopping. The same
+finite entropy argument gives the mass and square integrability
+bounds and weak continuity, since the reference starting density
+is bounded. Avoidance gives zero trace by the occupation argument
+there. Corollary~\ref{cor:stationary} therefore bounds the desired
+ratio by
+\begin{equation}\label{eq:newcost}
+ \sqrt{\frac{\pi}{2}}\int_{\R}\ell(u(0,x))\dd x+
+ \sqrt{\frac{\pi T}{2}}\int_0^\infty
+       (1-e^{-T y^2/(2w)})(-\log p(y))\dd y .
+\end{equation}
+
+We detail the certificate in \texttt{trial.py}. The two terms in
+\eqref{eq:newcost} are at most $317671971/10^9$ and $40468847/10^9$.
+For the first term use
+$\sqrt2\,\ell''(z)=(1+z^2/2)^{-1/2}$ and the Taylor upper bound
+of degree six in $z^2/2$, valid by the sign of the next derivative.
+Integrate twice from $-1/2$, where the value and derivative vanish.
+The resulting polynomial in $u(0,x)+1/2$ integrates term by term
+by the Gaussian formula.
+
+For the second integral let $h=2^{-13}$, $\lambda=T/(2w)$.
+On $[0,h]$ use $\lambda y^2\log(2/y)$ as an upper bound.
+On each later mesh interval up to eight, evaluate the increasing
+factor at the right endpoint and the decreasing factor at the left.
+The integrated degree-125 exponential Taylor polynomial bounds
+$p$ from below as in Section~\ref{sec:tilt}. For $1-e^{-z}$ use
+the degree-29 upper bound. To bound $-\log p$ reduce by powers of
+two to $1/2\le q\le1$ and put $r=(1-q)/(1+q)$. The series
+$2\sum_{j=0}^{13}r^{2j+1}/(2j+1)$ has remainder at most
+$2/(29\cdot3^{29}(1-1/9))$ for $-\log q$, including $q=1/2$.
+Beyond eight the integral is at most
+$2\int_8^\infty(1-p(y))\dd y<10^{-12}$.
+The script uses rational arithmetic and outward integer rounding
+at scale $10^{36}$. These bounds prove the corollary.
+\end{proof}
 \Needspace{10\baselineskip}
 \section*{Acknowledgment}
 I asked for work on public conjectures with particular attention to the
@@ -2585,10 +3398,9 @@ outside journals. That choice of scope led here from the balanced
 density estimates to the question of the logarithmic constant away
 from balance. Astra, an AI assistant from OpenAI, identified the
 question, developed the proofs, checked the arguments and calculations
-and drafted the manuscript. The second version added a compactness
-argument for rare events and the small-bias formula. The third adds
-the path large deviation principle and the fixed-bias survival
-exponent for instantaneous reaction.
+and drafted the manuscript. Astra also derived and checked the
+path large deviation principle, the reflection argument and the
+two-stage cost estimate in the revisions.
 
 \begin{thebibliography}{9}
 \raggedright
@@ -2635,5 +3447,15 @@ A. De Masi, T. Funaki, E. Presutti and M. E. Vares,
 Fast-reaction limit for Glauber--Kawasaki dynamics with two components,
 \emph{ALEA Lat. Am. J. Probab. Math. Stat.} \textbf{16} (2019), 957--976.
 \href{https://doi.org/10.30757/ALEA.v16-34}{doi:10.30757/ALEA.v16-34}.
+\bibitem{PS}
+Y. Peres and P. Sousi, An isoperimetric inequality for the Wiener sausage,
+\emph{Geom. Funct. Anal.} \textbf{22} (2012), 1000--1014.
+\href{https://doi.org/10.1007/s00039-012-0184-5}{doi:10.1007/s00039-012-0184-5}.
+
+\bibitem{DSS}
+A. Drewitz, P. Sousi and R. Sun, Symmetric rearrangements around
+infinity with applications to Lévy processes,
+\emph{Probab. Theory Related Fields} \textbf{158} (2014), 637--664.
+\href{https://doi.org/10.1007/s00440-013-0492-1}{doi:10.1007/s00440-013-0492-1}.
 \end{thebibliography}
 \end{document}

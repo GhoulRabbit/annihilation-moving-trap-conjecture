@@ -1,0 +1,5 @@
+Denominator of printed bounds: 1000000000
+Initial entropy ratio, upper numerator: 317671971
+Avoidance ratio, upper numerator: 40468847
+Sum, upper numerator: 358140817
+At a common speed the two-to-one ratio is less than 0.358141.
