@@ -49,27 +49,29 @@
 {\fontsize{19bp}{23bp}\selectfont\bfseries The moving-trap conjecture for\\ two-species annihilation\par}
 \vspace{6pt}{\large Zirun Nie\par}
 {\small Qiuzhen College, Tsinghua University\par}
-\vspace{3pt}Version 2.0, 27 December 2026
+\vspace{3pt}Version 3.0, 27 December 2026
 \end{center}
 
 \noindent\textbf{Abstract.}
-The conjecture of Drewitz, Gärtner, Ramírez and Sun on the minority
-density in two-species annihilation holds in every dimension $d\ge2$
-and fails in dimension one for every pair of positive unequal Poisson
-intensities. For $d\ge2$ the negative logarithm of the density is
-asymptotic to that of the survival probability among independent
-moving traps at the excess density $\delta$. This gives
-$\pi b\delta\,t/\log t$ in dimension two, where $b$ is the majority
-jump rate. On the line a spatial change of initial intensities gives a
-strictly smaller cost. At a two-to-one initial Poisson intensity ratio
-the logarithmic cost divided by the prediction has limit superior
-below $0.3770618$. We determine the exact coefficient of
-$\delta^2\sqrt t$ on the line as time tends to infinity and then
-$\delta$ tends to zero. A variational problem for a two-phase heat
-equation gives the coefficient. At common jump rate $a$ and limiting
-initial charge variance $\sigma^2$ it equals $\sqrt{\pi a}/\sigma^2$.
-We allow distinct positive jump rates and either instantaneous
-annihilation or any fixed positive reaction rate.
+The moving-trap conjecture of Drewitz, Gärtner, Ramírez and Sun
+for two-species annihilation holds in all dimensions $d\ge2$ and
+fails in dimension one for every pair of unequal positive Poisson
+intensities. For instantaneous reaction on the line we determine the
+minority decay exponent at every fixed bias. The negative logarithm
+of the density is asymptotic to $\mathcal R\sqrt t$, where $\mathcal R$
+is the least action of a charge path with positive terminal mass
+in some region. We prove a path large deviation principle and show
+how to turn one survivor into a positive density at arbitrarily small
+additional cost. At a two-to-one initial intensity ratio the logarithmic
+cost divided by the trap prediction has limit superior below $0.3770618$.
+In every dimension $d\ge2$ the predicted asymptotic with trap density
+equal to the initial excess $\delta$ holds. On the line we also find
+the exact coefficient of $\delta^2\sqrt t$ as time tends to infinity
+and then $\delta$ tends to zero. For common jump rate $a$ and limiting
+initial charge variance $\sigma^2$ it is $\sqrt{\pi a}/\sigma^2$.
+We allow unequal positive jump rates. The path principle, the comparison
+with traps and the small-bias formula also hold at every fixed finite
+positive reaction rate.
 
 \section{Minority decay and the excess density}\label{sec:rates}
 
@@ -150,8 +152,24 @@ Theorem~\ref{th:small} identifies the exact coefficient in
 \eqref{eq:order}. If the initial charge variance tends to
 $\sigma^2\in(0,\infty)$ then, after division by $\delta^2$, both
 middle quantities tend to $I(a,b)/\sigma^2$, with $I$ given by
-\eqref{eq:action} and $I(a,a)=\sqrt{\pi a}$. The existence of a
-one-dimensional limit at each fixed bias remains open here.
+\eqref{eq:action} and $I(a,a)=\sqrt{\pi a}$. For instantaneous reaction we also
+obtain the limit at every fixed bias,
+\begin{equation}\label{eq:fixedearly}
+ -\log\rho(t)\sim\mathcal R\sqrt t\qquad(d=1,\ \kappa=\infty).
+\end{equation}
+The constant in Theorem~\ref{th:fixed} is the least cost of a
+signed density $u$ with some positive charge at time one. With
+$\Psi(u)=au_+-bu_-$ and $\ell$ the initial charge rate function,
+the cost is
+\[
+ \int_{\R}\ell(u(0,x))\dd x+
+ \int_0^1\!\int_{\R}\frac{J^2}{2|\Psi(u)|}\dd x\dd s,\qquad
+ \partial_s u=\tfrac12\partial_{xx}\Psi(u)-\partial_x J .
+\]
+Section~\ref{sec:ldp} specifies the admissible currents and common
+loss measure and proves the upper bound in a path large deviation
+principle. The lower bound in Section~\ref{sec:control} applies
+even when the drift diverges at a phase boundary.
 
 \subsection{Unequal speeds and the comparison method}
 
@@ -196,6 +214,20 @@ coefficient. A single surviving particle has zero mass in a
 macroscopic limit. To detect one, we combine a compactness principle
 for rare events with an estimate on the number of reactions forced
 in a final time window.
+
+At a fixed bias the cost of controlling the particle motions is
+on the same scale as the initial cost. Two difficulties arise in
+\eqref{eq:fixedearly}. A trajectory supporting just one survivor
+may pass through a narrow gap with no macroscopic minority density.
+In Section~\ref{sec:amplify} we find a tube for many particles by
+looking at the last deaths on the limiting trajectory. Deleting
+a few initial majority labels keeps the tube clear. Conversely a
+drift of finite cost for a target evolution could be too expensive
+under an approximation to it. We restrict the applied drift by
+the target mass in small cells. The sum of the two absolute charges
+and the difference of the signed charges have a common diffusivity.
+This identity makes the limiting control exact.
+
 \section{Local estimates after a fixed initial bias}\label{sec:fields}
 
 The generator of the rate-one walk is
@@ -1234,8 +1266,8 @@ Here $0<I(a,b)<\infty$, and $I(a,a)=\sqrt{\pi a}$.
 In particular the answer at equal speeds and unit variance is
 $\sqrt{\pi a}$, independently of the reaction parameter. The two
 inner limits in \eqref{eq:exact} are taken as lower and upper limits
-separately. Existence of a logarithmic rate at each fixed bias would
-be stronger in this respect.
+separately. For instantaneous reaction we will show in
+Theorem~\ref{th:fixed} that the inner limit exists at fixed bias.
 
 \subsection{The deterministic flow}
 
@@ -1771,6 +1803,780 @@ $\limsup_{N\to\infty} -N^{-1}\log\rho(N^2)$, since the original
 expected count in any fixed scaled interval is $O(N)\rho(N^2)$.
 Divide by $\delta^2$, send $\delta\downarrow0$ and take the infimum
 over $f$. This proves Theorem~\ref{th:small}.
+
+\section{From one survivor to a positive density}\label{sec:amplify}
+
+In this section the reaction is instantaneous and the dimension is
+one. We show how to turn the survival of one particle into that of
+a small positive fraction of the particles in a diffusive interval,
+at arbitrarily small additional cost. This step is essential. Even
+a full large deviation principle for the empirical charge would
+assign zero mass to the single particle in the original event.
+
+Write $A^N_s,B^N_s$ for the scaled measures of
+Section~\ref{sec:rare}. Let $\cD_+$ be the set of smooth, compactly
+supported nonnegative functions on the line.
+
+\begin{proposition}\label{prop:amplify}
+Suppose $\kappa=\infty$ and, along a sequence $N\to\infty$,
+\[
+ \limsup -N^{-1}\log\PP(A_{N^2}(0)>0)\le L<\infty .
+\]
+For each $\eta>0$ there are a subsequence, $\zeta\in\cD_+$ and
+$\theta>0$ such that
+\[
+ \limsup -N^{-1}\log\PP(\langle A^N_1-B^N_1,\zeta\rangle>\theta)
+ \le L+\eta .
+\]
+\end{proposition}
+
+We first construct a tube through which many $A$ particles can be
+sent after a small number of changes to the initial data. A feature
+of the construction is the choice of the starting time. Along the
+trajectory of a surviving particle one may encounter many $B$
+particles just as they die. We can use an $A$ about to cause one
+of the last such deaths to begin the passage.
+
+\subsection{The limiting trajectory and its contacts}
+
+Apply Proposition~\ref{prop:rare} to the events in the hypothesis.
+We may additionally require that every neighborhood of the limiting
+pair of marked measures $H M_A,H M_B$ has probability of cost at
+most $L$ along the selected subsequence, even in intersection with
+the original events. Indeed, use a countable base for weak convergence
+of the two finite measures. For each basic set and positive rational
+$\epsilon$, exclude its intersection with the event whenever this
+has probability below $\exp(-(L+\epsilon)N)$. Each exclusion is
+admissible in the diagonal selection, and every open neighborhood
+of the limit eventually contains the selected pair. Here cost
+means the upper limit of the negative logarithm divided by $N$.
+
+There are no atoms of the time marginal of the death measure at any
+$s>0$, locally in space. Otherwise the paths with $\tau=s$ of the
+two colours have a common nonzero endpoint measure. Their paths
+are ordered up to $s$ by the argument for segregation in
+Proposition~\ref{prop:rare}, applied at times strictly before $s$.
+The same reversed Brownian path argument at $s$ gives a contradiction.
+In particular, the live measures at every positive time are
+determined continuously at the limit by the marked measures.
+The initial measures before cancellation are read directly from the
+starting positions.
+
+For the selected outcomes take a surviving $A$ ending at zero.
+Its entire scaled path stays in a fixed bounded interval along a
+subsequence. To see this, \eqref{eq:entpath} bounds the free and
+live mass in every unit spatial interval at every time by a common
+constant, by testing membership in that interval. For a fixed
+smooth nonnegative nonzero $\varphi$ supported in $(1,2)$ write
+$\varphi_R(x)=\varphi(x/R)$. By \eqref{eq:entropy0} with
+$R^{-1/2}\varphi_R$ and by \eqref{eq:loss},
+\[
+ \langle u(1),\varphi_R\rangle
+ \le -\delta R\int\varphi\dd x+O(\sqrt R)+O(R^{-1})+O(R^{-1/2}).
+\]
+The last two errors come from diffusion and the currents. The same
+holds on the left. Thus there are terminal $B$ particles on both
+sides in the limit. By convergence of the marked measures we can
+choose one on each side in the selected outcomes with uniformly
+bounded paths. The $A$ cannot pass either of them.
+
+Take a Hausdorff limit $K$ of the graphs of the interpolated
+surviving paths in $[0,1]\times\R$. Its sections $K_s$ are nonempty
+compact intervals, by the intermediate value theorem on intervals
+shrinking to $s$. Write $m=\min(\tau,1)$. Almost every limiting
+$B$ path lies on one side of the whole graph up to its death, in
+the sense that either
+\[
+ X_s\le\min K_s\quad (0\le s<m),\qquad\text{or}\qquad
+ X_s\ge\max K_s\quad (0\le s<m).
+\]
+Indeed approximate a point in the support by empirical marked
+paths, keep a subsequence with the same order relative to the tag,
+and use graph convergence at each $s<m$. Interpolation changes the
+order inequalities by at most $2/N$.
+
+Almost surely for $M_B$ these inequalities are strict throughout
+$[0,m)$. For instance a contact from below would force
+$\sup\{X_s-x:(s,x)\in K,\ 0\le s\le r\}=0$ for some rational
+$r<m$. Under Brownian path measure with Lebesgue starting position
+this supremum has no atoms, by translation of the starting point.
+Use \eqref{eq:entpath}. For survivors the same argument includes
+$r=1$. Hence contacts with $K$ up to and including the end of a
+live path can occur only at deaths, apart from a null set.
+
+\subsection{A tube with few potential visitors}
+
+For a prescribed $\lambda>0$ we now find a deterministic starting
+time $s\in[0,1)$, a continuous polygonal curve $z$ on $[s,1]$,
+a radius $r>0$ and a time tolerance $h>0$ with the following
+properties. The curve stays in a fixed bounded interval independent
+of $\lambda$. On an event of cost at most $L$ along the subsequence,
+all sufficiently large systems have the following features.
+\begin{enumerate}
+\item If $s>0$, there are at least $cN$ live $A$ particles within
+$r/4$ of $z(s)$ at $s$, for some $c>0$.
+\item Fewer than $\lambda N$ free $B$ paths have
+\begin{equation}\label{eq:tubevisit}
+ |X_t-z(t)|\le 2r
+ \quad\text{for some }t\in[s,1]\text{ with }t\le m+h .
+\end{equation}
+Here $m$ uses the death times in the unmodified system.
+\end{enumerate}
+The allowance $h$ will account for the possible extension of many
+different lifetimes when some $A$ particles are set aside.
+
+To prove these assertions, first suppose the restriction of $\mu$
+to $K$ at positive times has positive mass, and let $S$ be the
+supremum of the time support of this restriction. Take $s_0>0$
+below and sufficiently close to $S$. The $M_B$ mass of paths
+meeting $K$ in $[s_0,1]$ at or before $m$ is less than $\lambda/4$,
+by the absence of positive-time atoms and the contact property.
+Consequently for some $d>0$ and $h>0$ the mass is less than
+$\lambda/2$ even for distance at most $d$ in space-time from
+$K$ and $t\le m+h$, with $t\in[s_0,1]$. This follows by continuity
+from above for closed events involving paths visiting a fixed
+compact interval. Such paths have finite mass since $H$ is bounded
+below there.
+
+There is a death point $(t_*,x_*)\in K$ in the support of this
+restriction with $s_0<t_*<1$. Hence at some deterministic
+$s\in(s_0,t_*)$ arbitrarily near $t_*$ there is positive live $A$
+mass arbitrarily near $x_*$. For example take a support path of
+$M_A$ ending in a death near the given point and use continuity
+just before its mark. Choose $0<r<d/10$, take this live mass in
+$(x_*-r/4,x_*+r/4)$ and start $z$ at $x_*$. Keep it constant up
+to $t_*$ and then join successive points of $K$ on a sufficiently
+fine partition starting at $(t_*,x_*)$. All these segments are
+within $d/2$ of $K$. Indeed, any contrary sequence would have
+two limiting endpoints in one section of $K$, which contains the
+entire interval between them. These choices give the two properties
+at the limit with strict margins.
+
+If the restriction has zero mass, take $s=0$. Choose $s_0>0$
+small. On $[s_0,1]$ the construction works starting at any
+$z(s_0)\in K_{s_0}$, with no need for a supply of $A$ particles.
+On $[0,s_0]$ use the constant $z(s_0)$. By first taking $s_0$
+small and then $r$ small we can make the mass of all free $B$
+paths entering this initial tube less than $\lambda/4$. Indeed,
+the starting measure is absolutely continuous on a compact interval
+and the free paths are continuous. The estimate is uniform in the
+bounded choice of the centre, by subsequence compactness. This
+argument allows an atom of the death measure at zero.
+
+Finally \eqref{eq:tubevisit} is closed in the path and mark.
+Its indicator divided by $H$ is bounded and upper semicontinuous.
+For the supply of $A$ particles we use an open spatial interval
+and $\tau>s$. Thus both properties hold throughout a neighborhood
+of the limiting marked measures, with $c>0$ chosen sufficiently
+small. The cost assertion follows from the initial selection.
+
+
+\subsection{Setting particles aside and deleting initial labels}
+
+Fix the tube and let $k=\lfloor\epsilon N\rfloor$, with
+$\epsilon>0$ sufficiently small. If $s>0$, select $k$ of the
+specified $A$ particles by a rule using only the history through
+$s$. Remove them at $s$ and run the remaining system on the same
+free paths. We call this the background. If $s=0$, in the Poisson
+case keep the original system as background. In the sign case empty
+$k$ predetermined sites within $r/4$ of $z(0)$, before any motion.
+There are enough sites for small $\epsilon$.
+
+The number of background $B$ labels visiting the closed tube of
+radius $r$ during $[s,1]$ while alive, including at death, is at most
+\begin{equation}\label{eq:visbound}
+ \lambda N+k/h .
+\end{equation}
+Indeed, first consider only the removals of $A$ particles. For each
+original $B$ the new capped lifetime $m'$ satisfies $m'\ge m$, by
+the one-particle coupling. At any time there are at most $k$ extra
+live $B$ labels. Integrating this assertion in time gives
+\[
+ \sum_{B}(m'-m)\le k .
+\]
+There are at most $k/h$ extensions longer than $h$. Each other
+visitor satisfies \eqref{eq:tubevisit}, allowing the interpolation
+error. Further removal of initial $B$ labels in the sign case only
+shortens the remaining lifetimes. This proves \eqref{eq:visbound}
+even if the identity of the extra live particles changes many times.
+
+Take $\epsilon<\lambda h$. Delete all at most $2\lambda N$
+visiting $B$ labels from the original initial data, in addition to
+the specified empty sites when applicable. For the sign law replace
+each such $B$ by an $A$. For $s>0$ the selected labels still survive
+to $s$ with their original paths. On setting them aside there, the
+remaining system has a subset of the former live $B$ labels at
+all later times. This follows by the same inclusion coupling,
+removing the same $k$ labels from both systems at $s$. No live $B$
+in this modified background enters the closed tube.
+
+Restore the selected $A$ particles at $s$ with new independent
+future walks. For $s=0$ place $k$ new $A$ particles on the emptied
+sites for signs, or add $k$ independent $A$ particles with uniform
+starting sites within $r/4$ of $z(0)$ for Poisson counts. In every
+case use fresh independent walks from the indicated positions.
+The probability that all $k$ stay strictly within $r/2$ of the
+curve until time one is at least $p_*^k$, for a constant $p_*>0$
+depending on the tube. This follows from the invariance principle
+and positive Brownian probability of a uniform neighborhood of a
+polygonal path, uniformly over the compact interval of starting
+offsets. On this event all these particles survive and the background
+is unchanged. Taking $\zeta\in\cD_+$ equal to one within $r/2$ of
+$z(1)$ and zero outside radius $r$ gives
+$\langle A^N_1-B^N_1,\zeta\rangle\ge k/N$.
+
+\subsection{Probability of the modified data}
+
+We detail the comparison because the deleted labels were identified
+using the future of the walks. Put independent continuous priorities
+on the labels so that deletions keep the relative order of the
+others. Write $F_N$ for the desired terminal event with
+$\theta=\epsilon/2$. A free $B$ visiting the tube must enter
+$[-R,R]$ in scaled coordinates by time one, with $R$ fixed
+independently of $\lambda$. The sum $D_N$ of the probabilities
+of this latter visit over starting sites, for one free $B$ per
+site, satisfies $D_N\le C_R N$ by \eqref{eq:disp}.
+
+In the case $s>0$ the set to delete is determined without the
+post-$s$ increments of the selected labels. Conditional on their
+pasts and all other free walks these increments are independent
+and fresh. On histories with insufficient supply use the identity
+map. Resampling therefore preserves the full law since the choice
+uses only the past and preserves the conditional product law of
+the future walks. The initial event may constrain the increments. We
+discard that constraint by projecting onto the other data, keeping
+the supply of labels and the bound on the number of background
+visitors. This gives an event of at least the original probability.
+For $s=0$ the new walks are simply independent. In the Poisson case
+at $s=0$ additionally require that the original $A$ count in
+$[-R,R]$ be at most $C N$, with $C$ large enough that the discarded
+event has cost above $L+1$.
+
+Let $P_N$ denote the probability of the resulting event before
+resampling. In the Poisson case,
+\begin{equation}\label{eq:mecke}
+ p_*^k P_N\le
+ \sum_{j\le 2\lambda N}\frac{(\beta D_N)^j}{j!}\,
+ C_r^k\,\PP(F_N)
+\end{equation}
+for some finite $C_r\ge1$. In fact, sum over all unordered sets of
+$j$ initial $B$ labels with free visits to $[-R,R]$. For each set
+keep only the visit requirements on the deleted walks and the
+event $F_N$ on the remaining configuration. The Poisson insertion
+formula gives the displayed factor, since integrating out the
+deleted walks leaves the original Poisson law. Equivalently at
+each site use $\binom{n}{i}\beta^n/n!=
+(\beta^i/i!)\beta^{n-i}/(n-i)!$ and independence of the marks.
+For $s>0$ the resampled walks before deletion have their original
+law and we can use $C_r=1$. For $s=0$ the extra $k$ uniform $A$
+labels give likelihood ratio
+$(n)_k/(\alpha l_N)^k$ with respect to the original law,
+where $n$ is the new count on the $l_N$ possible starting sites
+and $(n)_k$ is the falling factorial. We retain $n\le CN+k$,
+so $l_N\ge c_r N$ gives the claimed factor.
+
+For signs, the analogous upper bound on $p_*^k P_N$ is
+\[
+ p^{-k}\sum_{j\le 2\lambda N}\frac{((1-p)D_N/p)^j}{j!}\,
+ \PP(F_N).
+\]
+Indeed for a specified set of sites to flip, integrate out the old
+$B$ paths with their visit requirements and insert fresh $A$ paths
+at these sites. Relative to the original law the factors are at
+most $(1-p)/p$ times the individual free visit probabilities.
+The predetermined reset sites, disjoint from the flips, cost at
+most $p^{-k}$, and only occur when $s=0$. Summation over distinct
+sites gives the factorial bound. In both comparisons one may first
+sum over bounded starting regions and then increase the regions.
+All event implications use fixed labels even if a different choice
+would have been made after modification.
+
+The logarithm of each sum of visit factors is at most
+$C_R'\lambda\log(1/\lambda) N+o(N)$ for small $\lambda$.
+Choose $\lambda$ first and then $\epsilon$ small for the resulting
+tube, so that this cost and the logarithms of all factors raised
+to $k$ together are below $\eta N$ for large $N$. This proves
+Proposition~\ref{prop:amplify}.
+
+\section{A path large deviation principle for the charge}\label{sec:ldp}
+
+We continue in one dimension, now allowing all the reaction rates
+of Section~\ref{sec:rates}. This section gives the action and a
+matching upper bound on probabilities. We prove attainability in
+Section~\ref{sec:control}. The distinction between a terminal
+positive charge and a single survivor in
+Proposition~\ref{prop:amplify} will then give the survival exponent.
+
+Hydrodynamic limits for related exclusion systems already lead to
+a two-phase Stefan equation. Sasada~\cite[Theorem 2.2]{Sasada}
+treats a gradient model on a torus with annihilation and no creation.
+De Masi, Funaki, Presutti and Vares~\cite[Theorem 1.1]{DFPV} obtain
+segregation and a two-phase limit for a growing killing rate.
+Here particles of the same species move independently and may
+share a site. We need the cost of atypical evolutions on the
+whole line, including the flux at vanishing density.
+
+Write
+\[
+ \ell(y)=\sup_{q\in\R}\{qy-\log\EE e^{q\xi_0(0)}\}.
+\]
+In this formula the moment generating function is
+$\exp(\alpha(e^q-1)+\beta(e^{-q}-1))$ for Poisson counts
+and $pe^q+(1-p)e^{-q}$ for signs.
+Use the space $\cX$ of distribution-valued paths for which
+$\omega u\in C([0,1],H^{-1}(\R))$, with the norm of this last
+space. We use the following class of evolutions.
+
+\begin{enumerate}
+\item At each time $u$ has a density with positive and negative
+parts $A,B$ continuous in time in local weak measure topology.
+For $U=A,B$ we require
+\[
+ \sup_{0\le s\le1,\ x\in\R}\int_x^{x+1}U(s,y)\dd y<\infty,
+ \qquad \omega U\in L^2([0,1]\times\R).
+\]
+\item There are a common finite nonnegative measure $\mu$ on
+$(0,1]\times\R$ and currents $J_U$ such that
+\begin{equation}\label{eq:euler}
+ \partial_s U=\tfrac c2\partial_{xx}U-\partial_x J_U-\mu,
+ \qquad (U,c)=(A,a),(B,b).
+\end{equation}
+These equations include the two time traces in the weak formulation.
+At zero the initial data are $(u(0))_\pm$, after macroscopic
+cancellation. Thus $\mu$ here omits the mass at time zero in
+Proposition~\ref{prop:rare}.
+\end{enumerate}
+Define
+\begin{equation}\label{eq:dynact}
+ \cI(u)=\inf\left\{\int_{\R}\ell(u(0,x))\dd x+
+ \sum_{(U,c)}\int_0^1\!\int_{\R}\frac{J_U^2}{2cU}\dd x\dd s\right\}
+\end{equation}
+over these representations of $u$, with empty infimum $+\infty$.
+A quotient at zero is zero for zero numerator and infinite otherwise.
+In particular the charge satisfies
+\[
+ \partial_s u=\tfrac12\partial_{xx}\Psi(u)-\partial_x J,
+ \qquad J=J_A-J_B .
+\]
+Since the phases are disjoint the sum of the two integrands in
+\eqref{eq:dynact} is $J^2/(2|\Psi(u)|)$. Keeping the individual
+equations specifies the admissibility condition at the interface.
+
+For the continuous interpolation $Y^N$ of the scaled charge, use
+the signed sum of the masses at the interpolated stopped positions
+$X_{s\wedge\tau}$ from Section~\ref{sec:rare}, with mass $1/N$ per
+particle. The actual empirical charge is the same signed sum at the
+unmodified stopped positions, since the positions of a cancelled
+pair coincide.
+
+\begin{theorem}\label{th:ldp}
+For both initial laws, any $a,b>0$ and $0<\kappa\le\infty$, the
+paths $Y^N$ satisfy a large deviation principle of speed $N$ on
+$\cX$ with good rate function $\cI$. In particular for closed
+$F\subset\cX$ and open $O\subset\cX$,
+\begin{align*}
+ \limsup_{N\to\infty}N^{-1}\log\PP(Y^N\in F)&\le-\inf_F\cI,\\
+ \liminf_{N\to\infty}N^{-1}\log\PP(Y^N\in O)&\ge-\inf_O\cI .
+\end{align*}
+\end{theorem}
+
+\begin{proof}[Proof of the upper bound]
+We strengthen the extraction in Proposition~\ref{prop:rare}.
+First, the signed paths there converge in $\cX$. Indeed
+\[
+ (X,\tau)\longmapsto
+ \left(\frac{\omega(X_{s\wedge\tau})}{H(X)}
+                      \delta_{X_{s\wedge\tau}}\right)_{0\le s\le1}
+\]
+is bounded and continuous into $C([0,1],H^{-1})$. Here $\delta_x$
+denotes a point mass. By the kernel $G$, the $H^{-1}$ distance
+between two point masses is at most the square root of their
+separation. Integrals of the displayed map converge in norm by
+tightness and uniform approximation on compact sets by continuous
+maps with finite-dimensional range. This also proves that the
+interpolation error in the weighted uniform norm is bounded by
+$C N^{-1/2}\sum_U\int H\dd M_U^N$. By \eqref{eq:pathmgf} the
+probability of error greater than any fixed positive number decays
+faster than every exponential in $N$.
+
+At every $s>0$ the paths with $\tau=s$ have zero mass by the
+no-atom argument of Section~\ref{sec:amplify}. That argument uses
+only the absence of order reversals in the limit, which holds also
+at finite reaction rates. Thus the live measures have weakly
+continuous traces on $(0,1]$, with disjoint densities at each
+positive time. The right limits at zero are obtained from the
+paths with $\tau>0$. Their starting densities are disjoint as well.
+If they overlapped, the argument with two paths conditional on the
+same position would apply forwards from time zero, using absolute
+continuity with respect to Brownian motion. The densities therefore
+equal the two parts of $u(0)$. The bounds on unit intervals follow
+as in Section~\ref{sec:amplify}.
+
+Next the initial entropy and both current costs may be charged to
+the same budget. Multiply the initial exponential test by the
+joint jump exponential in Proposition~\ref{prop:rare}, with separate
+test functions for the two species. The jump factors have conditional
+expectation at most one in product since the jumps are disjoint,
+counting a jump causing a death only for the jumping species.
+For every initial test $q$ and two space-time tests $\phi_U$ we obtain
+\begin{align*}
+ &\langle u(0),q\rangle-\int_{\R}\log\EE e^{q(x)\xi_0(0)}\dd x\\
+ &\qquad{}+\sum_{(U,c)}
+ \left(D_U(\phi_U)-\tfrac c2\iint U|(\phi_U)_x|^2\right)\le\cB .
+\end{align*}
+Here $D_U$ is the limiting compensated jump functional from that
+proof. Taking independent suprema gives a representation of cost
+at most $\cB$. For the currents use the Riesz representatives
+in the respective closures of gradients. For the initial term
+first maximize over finitely many rational values, including zero,
+on a bounded interval. The resulting bounded measurable tests are
+approximated there by smooth tests with the same uniform bound,
+then monotone convergence gives the integral of $\ell$.
+
+Finally, $\int (u(0))_+\dd x<\infty$, since for some small $q>0$
+the initial log moment is negative and $\ell(y)\ge qy$ for $y\ge0$.
+Integrate the $A$ equation after time zero against a nonnegative
+cutoff equal to one on $[-R,R]$ and zero outside $[-2R,2R]$.
+The diffusion and current errors are $O(R^{-1})$ and $O(R^{-1/2})$
+by the unit mass and action bounds. Thus the positive-time death
+measure is finite. The class in \eqref{eq:euler} now contains the
+limit with cost at most $\cB$. Applied to events $Y^N\in F$ along
+a subsequence witnessing the upper limit, this proves the closed-set
+bound.
+\end{proof}
+
+\section{Attainment of the charge action}\label{sec:control}
+
+A drift that is square integrable against a target density may be
+very large where the target is small. Applying it to every particle
+of an approximating system could have arbitrarily high cost. Our
+rule applies the drift only up to the prescribed mass, averaged
+over each of a finite collection of cells. We first identify the
+equation obtained when the cells shrink.
+
+\subsection{Uniqueness under a mass constraint}
+
+Fix a representation of a path $u$ of finite cost in
+\eqref{eq:dynact}. Put $U_+=A$, $U_-=B$ and
+$h_\pm=J_{U_\pm}/U_\pm$, set equal to zero where the denominator
+vanishes. Define the currents for a second charge $v$ by
+\begin{equation}\label{eq:capflow}
+ F_\pm(v)=h_\pm\min(U_\pm,v_\pm).
+\end{equation}
+In particular the action of these currents against the two phases
+of $v$ is at most the current action for $u$.
+
+\begin{proposition}\label{prop:match}
+Let $v$ have the same initial charge and satisfy the conditions of
+\eqref{eq:euler} with its own common loss measure and with currents
+\eqref{eq:capflow} for its positive and negative parts. Then $v=u$.
+\end{proposition}
+
+\begin{proof}
+Write $D=v-u$ and $W=|v|+|u|$. The same coefficient
+$\gamma\in[m,M]$ works in the two identities
+\[
+ \gamma D=\Psi(v)-\Psi(u),\qquad
+ \gamma W=|\Psi(v)|+|\Psi(u)|.
+\]
+For equal signs use the common slope and for opposite signs use
+the weighted average of the two slopes with weights $|v|,|u|$.
+Write the difference of the signed currents as $hD$, taking $h=0$
+on $\{D=0\}$. Then
+\begin{equation}\label{eq:shared}
+ \partial_s D=\tfrac12(\gamma D)_{xx}-\partial_x(hD),\qquad
+ \partial_s W=\tfrac12(\gamma W)_{xx}-\partial_x J_W-\nu ,
+\end{equation}
+where $\nu$ is twice the sum of the two loss measures. Moreover
+\[
+ \iint h^2 W<\infty,\qquad
+ \iint |J_W|^2/W<\infty .
+\]
+The latter bound follows by Cauchy--Schwarz for the sum of the
+four currents. For the former, where the signs agree and $|v|\ge
+|u|$ the current difference vanishes. Where the signs agree and
+$|v|<|u|$, the drift $h$ equals the corresponding target drift
+and $W\le2|u|$. At opposite signs $|D|=W$ and only the target
+current contributes. These statements also give the bound at
+zero by the same formulas.
+
+Fix $T\in(0,1]$ and a smooth compactly supported terminal test $g$.
+Choose smooth compactly supported $h_n$ converging to $h$ in
+$L^2(W\dd x\dd s)$. Choose smooth $\gamma_n\in[m,M]$, constant
+outside compact sets, and solve backwards on $[0,T]$
+\[
+ \phi_s+\tfrac12\gamma_n\phi_{xx}+h_n\phi_x=0,\qquad
+ \phi(T)=g .
+\]
+The maximum principle gives $\|\phi\|_\infty\le\|g\|_\infty$.
+For fixed $h_n$ we have
+\begin{equation}\label{eq:adjoint}
+ \|\omega^{-1}\phi_{xx}\|_{L^2([0,T]\times\R)}\le C_n
+\end{equation}
+independently of the derivatives of $\gamma_n$. Indeed in forward
+time the equation for $f=\omega^{-1}\phi$ has the same principal
+coefficient and bounded lower order coefficients controlled by
+$m,M,\|h_n\|_\infty$. Pair it with $f-f_{xx}$. The leading negative
+term is at most $-m\|f_{xx}\|_2^2/2$ and the other terms cost at
+most $m\|f_{xx}\|_2^2/4+C_n'\|f\|_{H^1}^2$. Gronwall's inequality
+gives \eqref{eq:adjoint} together with a uniform-in-time $H^1$
+bound on $f$. For clarity, the classical smooth solution may be
+obtained by the diffusion with coefficients $\sqrt{\gamma_n},h_n$.
+For each fixed smooth pair, the bounded diffusion and drift give
+Gaussian tails for travel from a distant point to the support of
+$g$. The first two spatial derivatives of the diffusion flow have
+bounded moments on the time interval by differentiating the
+stochastic equation and applying Gronwall's inequality. Thus the
+solution and its first two spatial derivatives decrease faster
+than exponentially. This justifies the integrations on the line
+and the use of $\phi,\phi^2$ in \eqref{eq:shared} by cutoffs.
+
+After fixing $h_n$, take $\gamma_n$ close enough to $\gamma$ in
+$L^2(\omega^2 W^2\dd x\dd s)$ that
+$\iint W|\gamma-\gamma_n||\phi_{xx}|\le1/n$,
+by \eqref{eq:adjoint}. Testing the second equation in
+\eqref{eq:shared} with $\phi^2$ now gives, for
+$Q=\iint_{[0,T]\times\R} W|\phi_x|^2$,
+\[
+ m Q\le \langle W(T),g^2\rangle+
+ \|g\|_\infty^2\nu((0,T]\times\R)+\|g\|_\infty/n+
+ 2\|g\|_\infty\left(\iint |J_W-h_n W|^2/W\right)^{1/2}\sqrt Q .
+\]
+Thus $Q$ is bounded independently of $n$. Testing the first equation
+with $\phi$ and using $D(0)=0$ yields
+\[
+ |\langle D(T),g\rangle|
+ \le 1/(2n)+\|h-h_n\|_{L^2(W\dd x\dd s)}\sqrt Q\longrightarrow0.
+\]
+This proves the proposition.
+\end{proof}
+
+
+\subsection{A change of rates in spatial cells}
+
+Fix a representation of $u$ with total cost $I<\infty$. For an
+integer $j$ partition $[-j,j)$ into half-open intervals $C$ of
+length $1/j$ and $[0,1]$ into time intervals of length $1/j$.
+Write $U_{\pm,j},J_{\pm,j}$ for the averages of $U_\pm,J_{U_\pm}$
+on the space-time rectangles, extended by zero outside. Put
+$h_{\pm,j}=J_{\pm,j}/U_{\pm,j}$ with the zero convention. For
+fixed $j$ these functions are bounded. For the initial law use
+the spatial averages $m_j$ of $u(0)$ on the cells, extended by
+$-\delta$ outside. Jensen's inequality gives
+\begin{equation}\label{eq:cellcost}
+ \int\ell(m_j)\dd x+
+ \sum_{(\pm,c)=(+,a),(-,b)}
+ \iint \frac{h_{\pm,j}^2 U_{\pm,j}}{2c}\le I .
+\end{equation}
+
+At each site use the exponential tilt of the initial charge with
+mean $m_j(x/N)$. This has relative entropy $\ell(m_j(x/N))$.
+For Poisson counts the new means are $\alpha e^q,\beta e^{-q}$,
+where their difference is the desired charge. For signs use
+probability $(1+m_j(x/N))/2$, including either deterministic endpoint.
+
+For each species and cell let $d^N(s,C)$ be the scaled mass of
+that species in $C$ just before $s$, divided by $|C|$. Set
+\[
+ H^N_\pm(s,C)=h_{\pm,j}(s,C)
+    \min\{1,U_{\pm,j}(s,C)/d^N(s,C)\},
+\]
+using zero at zero mass. In the original time units replace the
+rates of the right and left jumps of each live particle there by
+\[
+ \tfrac c2\exp\{H^N_\pm/(cN)\},\qquad
+ \tfrac c2\exp\{-H^N_\pm/(cN)\},
+\]
+respectively. Leave all other rates, including those after death,
+unchanged. In particular
+\begin{equation}\label{eq:budget}
+ d^N(s,C)|H^N_\pm(s,C)|^2\le U_{\pm,j}(s,C) h_{\pm,j}(s,C)^2 .
+\end{equation}
+
+Write $Q_{N,j}$ for this law. For fixed $j$,
+\begin{equation}\label{eq:ll}
+ N^{-1}\log(dQ_{N,j}/d\PP)\le I+o_{Q_{N,j}}(1).
+\end{equation}
+Here are details of the likelihood calculation. For a multiplier
+$e^z$ of a jump intensity $\lambda$ the density is the exponential
+of the sum of $z$ at jumps minus the integral of
+$\lambda(e^z-1)$. Only finitely many sites are affected at fixed
+$N,j$. The product of these jump factors is a true martingale
+conditional on the initial data. Indeed the integral of the sum of
+$\lambda(e^z-1)^2$ is deterministically bounded by $C_j N$ by
+\eqref{eq:budget} with the time factor $N^2$. Comparing the square
+of the stopped density with the exponential for multiplier $e^{2z}$
+gives a uniform second moment bound at fixed $N,j$ and removes
+localization. Compensation under the changed law gives the stated
+new rates. The centered part of the log density for the jumps has
+variance $O_j(N)$ under that law by the same estimate. Its predictable
+part integrates $\lambda(e^z z-e^z+1)$, which after division by $N$
+and summation over the two directions is bounded above by the
+current term of \eqref{eq:cellcost} plus $O_j(N^{-1})$.
+The initial log likelihood divided by $N$ converges in probability
+to the initial term by independence and Riemann summation. This
+proves \eqref{eq:ll}.
+
+\subsection{Passage to the limiting current}
+
+Suppose an open neighborhood $O$ of $u$ has, for arbitrarily large
+$j$, a sequence $N\to\infty$ on which
+$Q_{N,j}(Y^N\notin O)$ is bounded below by a positive constant,
+possibly depending on $j$. We derive a contradiction.
+
+For each such fixed $j$, impose also the initial law of large
+numbers and the weak charge equation with these new jump rates,
+up to errors tending to zero on a countable dense family of tests.
+The latter follows by compensation. More explicitly, stop when
+the integrated scaled live mass on the compact spatial support
+enlarged by one exceeds a fixed bound. The variance of the scaled
+martingale up to that time is $O_j(1/N)$, since a jump changes the
+scaled test by $O(N^{-2})$ and the integrated rate is $O_j(N^3)$.
+The masses are tight under $Q_{N,j}$ by \eqref{eq:ll} and the
+exponential bounds of Section~\ref{sec:rare}, so the stopping can
+be removed. Taylor expansion leaves the diffusion terms and the
+drift $H^N_\pm$ against the corresponding live measures. The
+reaction contributions to the signed equation cancel.
+
+By \eqref{eq:ll} the intersections of these events and the
+likelihood bound can be taken with original cost at most $I$.
+Apply the extraction in the proof of Theorem~\ref{th:ldp} to
+obtain a path $v_j\notin O$ with initial value $m_j$ in the class
+of \eqref{eq:euler}. Let $P_j$ denote spatial averaging on the
+cells at each time. The signed equation of $v_j$ has current
+$F_{+,j}-F_{-,j}$, where
+\begin{equation}\label{eq:cellflow}
+ F_{\pm,j}=h_{\pm,j}
+       \min\{1,U_{\pm,j}/P_j((v_j)_\pm)\}\,(v_j)_\pm .
+\end{equation}
+Indeed the live cell masses converge at each positive time since
+there are no time atoms of deaths there and the position laws have
+densities. At a zero cell mass the whole integral over that cell
+tends to zero. The local mass bounds justify time integration.
+The use of pre-jump values has no effect on these integrals.
+
+The extracted pair of currents in \eqref{eq:euler} may be taken
+to be precisely \eqref{eq:cellflow}. Their signed differences have
+the same spatial derivative and therefore differ at most by a
+function of time. The average absolute value of either signed
+current on $[0,1]\times[-R,R]$ is $O(R^{-1/2})$ by the unit mass
+and energy bounds, including \eqref{eq:budget} in the limit.
+Hence the difference vanishes. Segregation and the zero convention
+identify the individual currents.
+
+The limiting marked measures for these $j$ have uniformly tight
+weighted masses by \eqref{eq:entpath}, using the fixed bound $I$.
+For example the test $LH\ind_{K^c}$ and increasing compact path
+sets give this directly. Extract a further subsequence as $j$
+increases. It gives $v_j\to v$ in $\cX$, where $v\notin O$,
+$v(0)=u(0)$, and the limit has the same segregation and trace
+properties. Indeed strict order reversals before both marks form
+open events for pairs of paths, so their exclusion passes to the
+weak limit, and the free marginal still satisfies
+\eqref{eq:entpath}. The losses are uniformly bounded after zero
+by the initial positive mass estimate. On positive times they are
+read from the limiting marks.
+
+We claim that
+\begin{equation}\label{eq:cellstrong}
+ \omega(v_j-v)\longrightarrow0\quad\text{in space-time }L^2 .
+\end{equation}
+Use \eqref{eq:energyflow} for the difference $w=\omega(v_j-v_k)$
+of two charges, with currents from \eqref{eq:cellflow}. The unit
+mass and action bounds give weighted currents in $L^2_s L^1_x$
+uniformly, and \eqref{eq:boundU} bounds $\omega v_j$ uniformly in
+$L^2$. For $g=G*w$ or $G'*w$ and $V=(v_j)_\pm$ or $(v_k)_\pm$,
+\[
+ \iint\omega^2 V|g|^2
+ \le C\sup_s\|w(s)\|_{-1}
+          \int_0^1\|\omega V(s)\|_2\|w(s)\|_2\dd s=o(1)
+\]
+by the convolution bounds used in Lemma~\ref{lem:vanish}.
+Cauchy--Schwarz with the action shows that the integrated current
+errors tend to zero. The other right-hand terms and initial energy
+also tend to zero. This proves \eqref{eq:cellstrong}.
+
+The spatial averages of \eqref{eq:cellflow} are
+\[
+ P_j F_{\pm,j}=J_{\pm,j}
+       \min\{1,P_j((v_j)_\pm)/U_{\pm,j}\}.
+\]
+They converge in local $L^1$ to \eqref{eq:capflow}. Indeed the
+averaged densities tend locally in $L^1$ to $v_\pm,U_\pm$,
+and $J_{\pm,j}\to J_{U_\pm}$ in local $L^1$. At a zero target
+density use the bound $|J_{\pm,j}|$ and $J_{U_\pm}=0$.
+Testing $F_{\pm,j}$ instead of its average costs $o(1)$ against
+smooth compactly supported functions by the cell width and the
+uniform local $L^1$ bounds. Thus the individual equations pass to
+the limit with precisely \eqref{eq:capflow}, first away from zero
+and then to zero by the continuous traces and integrability.
+Proposition~\ref{prop:match} gives $v=u$, the contradiction.
+
+Consequently for some fixed $j$, $Q_{N,j}(Y^N\in O)\to1$.
+By \eqref{eq:ll} the lower limit of $N^{-1}\log\PP(Y^N\in O)$
+is at least $-I$. Taking the infimum of costs proves the open-set
+bound in Theorem~\ref{th:ldp}. To see that the rate is good, let
+$\cI(u_i)\le L$ and take increasing $N_i$ for which the probability
+of the $1/i$ ball about $u_i$ is at least
+$\exp(-(L+1/i)N_i)$, by the open-set bound. The upper-bound
+extraction on these events gives a convergent subsequence of $u_i$
+with limit of cost at most $L$. This proves compactness of each
+sublevel set and completes the theorem.
+
+\section{The survival exponent at a fixed bias}\label{sec:fixed}
+
+Define the positive-terminal cost
+\begin{equation}\label{eq:fixed}
+ \mathcal R=\inf\{\cI(u):
+     \langle u(1),\zeta\rangle>0\ \text{for some }\zeta\in\cD_+\}.
+\end{equation}
+All quantities in this variational problem are deterministic.
+The full time horizon is free to carry both charges and currents.
+A positive terminal value can be required in any prescribed
+nonempty open interval by spatial translation and localization
+of the test.
+
+\begin{theorem}\label{th:fixed}
+For the Poisson and sign laws on the line, at any fixed positive
+bias and positive jump rates,
+\[
+ 0<\mathcal R<\infty,\qquad
+ \lim_{t\to\infty}\frac{-\log\rho(t)}{\sqrt t}
+       =\mathcal R\qquad(\kappa=\infty).
+\]
+At each finite $\kappa>0$, the upper limit is at most $\mathcal R$.
+\end{theorem}
+
+\begin{proof}
+For a path in \eqref{eq:fixed}, choose the test and then
+$\theta>0$ so that the pairing exceeds $2\theta$.
+This is an open condition in $\cX$. By Theorem~\ref{th:ldp}
+and the interpolation estimate in its proof, the original
+empirical charge paired with $\zeta$ exceeds $\theta$ at cost
+at most $\cI(u)$ when the latter is finite. Its positive part
+is bounded by $\langle A^N_1,\zeta\rangle$, of expectation at most
+$C_\zeta\rho(N^2)$ by translation invariance. This proves the
+upper limit bound for every reaction rate.
+
+For instantaneous reaction set
+$L=\liminf_{N\to\infty} -N^{-1}\log\rho(N^2)$, which is positive
+and finite by Theorem~\ref{th:rates}. Along a sequence attaining
+it the probability of $A_{N^2}(0)>0$ has cost at most $L$ by the
+free count truncation in Section~\ref{sec:exact}. For each $\eta>0$
+Proposition~\ref{prop:amplify} gives a test and $\theta>0$ on a
+subsequence. The interpolation error is superexponentially small.
+The closed-set bound applied to the terminal pairing at least
+$\theta/2$ therefore gives $\mathcal R\le L+\eta$. Letting $\eta$
+decrease to zero proves all the assertions.
+\end{proof}
+
+The macroscopic action is the same for every positive reaction rate.
+The use of instantaneous reaction in the equality is confined to the
+amplification argument. A single particle making many rapid crossings
+has no mass in the charge path, so the exclusion of crossings between
+two sets of positive limiting mass in Proposition~\ref{prop:rare}
+does not give the corresponding statement for this particle at
+finite reaction rate.
 \Needspace{10\baselineskip}
 \section*{Acknowledgment}
 I asked for work on public conjectures with particular attention to the
@@ -1779,9 +2585,10 @@ outside journals. That choice of scope led here from the balanced
 density estimates to the question of the logarithmic constant away
 from balance. Astra, an AI assistant from OpenAI, identified the
 question, developed the proofs, checked the arguments and calculations
-and drafted the manuscript. The second version adds a compactness
-argument for rare events and the variational formula for the
-one-dimensional coefficient.
+and drafted the manuscript. The second version added a compactness
+argument for rare events and the small-bias formula. The third adds
+the path large deviation principle and the fixed-bias survival
+exponent for instantaneous reaction.
 
 \begin{thebibliography}{9}
 \raggedright
@@ -1818,5 +2625,15 @@ J. Qiu, Density asymptotics for two-species annihilation with unequal
 diffusivities, \href{https://github.com/sunyrain/AB-Annihilation/tree/69e574df4efcfc211db31fd6b7cb7eba21882874}{research manuscript},
 version 3, 25 December 2026.
 \href{https://doi.org/10.5281/zenodo.25628189}{doi:10.5281/zenodo.25628189}.
+\bibitem{Sasada}
+M. Sasada, Hydrodynamic limit for two-species exclusion processes,
+\emph{Stochastic Process. Appl.} \textbf{120} (2010), 494--521.
+\href{https://doi.org/10.1016/j.spa.2010.01.002}{doi:10.1016/j.spa.2010.01.002}.
+
+\bibitem{DFPV}
+A. De Masi, T. Funaki, E. Presutti and M. E. Vares,
+Fast-reaction limit for Glauber--Kawasaki dynamics with two components,
+\emph{ALEA Lat. Am. J. Probab. Math. Stat.} \textbf{16} (2019), 957--976.
+\href{https://doi.org/10.30757/ALEA.v16-34}{doi:10.30757/ALEA.v16-34}.
 \end{thebibliography}
 \end{document}

@@ -3,7 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The moving-trap conjecture for two-species annihilation · Zirun Nie</title>
-<meta name="description" content="For two-species annihilation the moving-trap conjecture holds in dimensions d ≥ 2 and fails on the line. We find the exact small-bias coefficient via a two-phase heat equation.">
+<meta name="description" content="The moving-trap conjecture for two-species annihilation holds in dimensions d ≥ 2 and fails on the line. For instantaneous reaction we determine the exact decay exponent at every fixed bias.">
 <meta name="citation_title" content="The moving-trap conjecture for two-species annihilation">
 <meta name="citation_author" content="Nie, Zirun">
 <meta name="citation_publication_date" content="2026/12/27">
@@ -37,18 +37,22 @@ pre{background:#eff3f1;padding:1rem;white-space:pre-wrap;overflow-wrap:anywhere;
 h1,h2,p,li{overflow-wrap:anywhere}ul{padding-left:1.2em}li{margin:.12em 0}.cite{padding:1.2em;background:#f1f5f3}a{overflow-wrap:anywhere}</style>
 </head>
 <body><main>
-<header><p class="series"><a href="https://ghoulrabbit.github.io/">Research preprints</a> · Version 2.0</p>
-<h1>The moving-trap conjecture for two-species annihilation</h1>
-<p>Zirun Nie · Qiuzhen College, Tsinghua University · 27 December 2026</p></header>
-<nav><a href="paper.pdf">Read the PDF</a><a href="paper.tex">Source</a><a href="https://github.com/GhoulRabbit/annihilation-moving-trap-conjecture/tree/v2.0">Version 2.0</a><a href="https://github.com/GhoulRabbit/annihilation-moving-trap-conjecture">Repository</a><a href="https://github.com/GhoulRabbit/annihilation-moving-trap-conjecture/tree/v1.0">First edition</a></nav>
-<p>For two-species annihilation the moving-trap conjecture holds in dimensions d ≥ 2 and fails on the line. We find the exact small-bias coefficient via a two-phase heat equation.</p>
+<header><p class="series"><a href="https://ghoulrabbit.github.io/">Research preprints</a> · Version 3.0</p>
+<h1>The moving-trap conjecture for two-species annihilation</h1><p>Zirun Nie · Qiuzhen College, Tsinghua University · 27 December 2026</p></header>
+<nav><a href="paper.pdf">Read the PDF</a><a href="paper.tex">Source</a><a href="https://github.com/GhoulRabbit/annihilation-moving-trap-conjecture/tree/v3.0">Version 3.0</a><a href="https://github.com/GhoulRabbit/annihilation-moving-trap-conjecture">Repository</a><a href="https://github.com/GhoulRabbit/annihilation-moving-trap-conjecture/tree/v2.0">Version 2.0</a><a href="https://github.com/GhoulRabbit/annihilation-moving-trap-conjecture/tree/v1.0">First edition</a></nav>
+<p>The moving-trap conjecture for two-species annihilation holds in dimensions d ≥ 2 and fails on the line. For instantaneous reaction we determine the exact decay exponent at every fixed bias.</p>
 <h2>Original problem</h2>
 <p><a href="https://arxiv.org/pdf/1010.3958v4#page=4">Drewitz, Gärtner, Ramírez and Sun, Section 1.3.3</a></p>
-<p>Does the minority density decay at the logarithmic rate of survival among Poisson traps at the excess density?</p><p>Write δ for the initial density gap and b for the majority jump rate. In the plane the negative logarithm of minority density is asymptotic to π b δ t/log t. Above dimension two its linear rate is the annealed exponent of the moving-trap model. On the line, at a two-to-one ratio of Poisson intensities, the limit superior of the ratio to the prediction is less than 0.3770618. Near balance we give the variational constant multiplying δ²√t, with time sent to infinity first. At common jump rate a and limiting initial charge variance σ², this constant is √(πa)/σ². The walks can have distinct positive jump rates and the reaction rate can be finite and positive or infinite.</p>
-<section lang="zh"><h2>两种粒子湮灭的移动陷阱猜想</h2><p>两种粒子在格点上随机游走，相遇时成对湮灭。初始密度差为 δ，多数粒子的跳率为 b。二维时，少数粒子密度的负对数渐近于 πbδt/log t。三维起，线性衰减率由密度 δ 的移动陷阱模型给出。一维中，每对不等的正泊松强度都使原预测失效，初始强度二比一时对数衰减代价的上极限小于预测的 0.3770618 倍。 一维近临界的精确系数由两相热方程的变分问题给出。同速 a 时，令 σ² 为初始净粒子数的极限方差，先令时间趋于无穷再让密度差趋于零，δ²√t 的系数为 √(πa)/σ²。</p></section>
+<p>Does the minority density decay at the logarithmic rate of survival among Poisson traps at the excess density?</p><p>Drewitz, Gärtner, Ramírez and Sun asked for the constant beyond the decay orders proved by Bramson and Lebowitz. Write δ for the initial density gap and b for the majority jump rate. In the plane the negative logarithm of minority density is asymptotic to π b δ t/log t. Above dimension two its linear rate is the annealed exponent of the independent moving-trap model.</p><p>On the line, for every pair of unequal positive Poisson intensities the trap prediction strictly overestimates the logarithmic cost. At a two-to-one ratio the limit superior of the cost divided by the prediction is below 0.3770618. These results allow distinct positive jump rates and any fixed positive reaction rate, including instantaneous reaction.</p>
+<h2>The fixed-bias exponent on the line</h2>
+<p>For instantaneous reaction, Theorem 15.1 gives −log ρ(t) ∼ ℛ√t at every fixed bias. The coefficient ℛ is the infimum of the initial relative entropy plus the transport cost over signed density paths with positive terminal charge in some region. The result covers independent Poisson counts and also one particle per site with independent random signs.</p><p>Theorem 13.1 gives a path large deviation principle for the charge at every positive reaction rate. The lower bound uses a change of jump rates limited by the target mass in each cell. A single survivor has vanishing empirical mass. Proposition 12.1 shows how to obtain a positive density from one survivor at arbitrarily small extra cost under instantaneous reaction. For a fixed finite reaction rate the limit superior of −log ρ(t)/√t is at most ℛ.</p><p>At every positive reaction rate, sending time to infinity before sending δ to zero gives the exact coefficient of δ²√t. Theorem 9.1 expresses it by a two-phase heat equation. At common jump rate a and limiting initial charge variance σ² the coefficient is √(πa)/σ².</p>
+<section lang="zh"><h2>两种粒子湮灭的移动陷阱猜想</h2><p>两种粒子在格点上独立随机游走，相遇时成对湮灭。少数粒子密度的对数衰减率，是否与在过剩密度的移动陷阱中存活的代价一致？设初始密度差为 δ，多数粒子的跳率为 b。二维时，少数粒子密度的负对数渐近于 πbδt/log t。三维起，线性衰减率由移动陷阱模型给出。一维中，每对不等的正泊松强度都使原预测失效。初始强度二比一时，对数衰减代价与预测值之比的上极限小于 0.3770618。</p><p>第三版给出一维即时湮灭在任意固定正密度差下的精确渐近式 −log ρ(t) ∼ ℛ√t。常数 ℛ 是所有终点在某个区域有正净荷的密度路径中，初始相对熵与输运代价之和的下确界。证明的关键是从一个幸存粒子得到正密度的幸存粒子，同时让新增的指数代价任意小。净荷路径大偏差原理还覆盖有限正反应率，此时 ℛ 给出对数衰减代价上极限的上界。</p><p>先令时间趋于无穷，再令 δ 趋于零，一维近临界的精确系数由两相热方程的变分问题给出。同速 a 时，令 σ² 为初始净粒子数的极限方差，δ²√t 的系数为 √(πa)/σ²。</p></section>
 <h2>Citation</h2>
-<p class="cite">Zirun Nie. The moving-trap conjecture for two-species annihilation. Preprint, version 2.0, 27 December 2026. https://github.com/GhoulRabbit/annihilation-moving-trap-conjecture/tree/v2.0</p>
+<p class="cite">Zirun Nie. The moving-trap conjecture for two-species annihilation. Preprint, version 3.0, 27 December 2026. https://github.com/GhoulRabbit/annihilation-moving-trap-conjecture/tree/v3.0</p>
 <p><a href="CITATION.cff">Citation file</a> · <a href="SHA256SUMS">File checksums</a></p>
-<h2>Verification</h2><ul><li><a href="checks.py">checks.py</a></li><li><a href="cost.py">cost.py</a></li><li><a href="cost.txt">cost.txt</a></li><li><a href="results.json">results.json</a></li><li><a href="VERIFICATION.md">VERIFICATION.md</a></li></ul>
-<footer><a href="https://github.com/GhoulRabbit/annihilation-moving-trap-conjecture/blob/v2.0/README.md">Notes and verification</a> · <a href="https://ghoulrabbit.github.io/zh/">论文总目</a></footer>
+<h2>Verification</h2>
+<p>The proofs are analytic. The reproducible checks cover finite systems, algebraic identities and an interval certificate for the trial integral. No Lean formalization is included.</p>
+<pre>python fixed.py --verify</pre>
+<ul><li><a href="VERIFICATION.md">VERIFICATION.md</a></li><li><a href="fixed.py">fixed.py</a></li><li><a href="fixed.txt">fixed.txt</a></li><li><a href="checks.py">checks.py</a></li><li><a href="results.json">results.json</a></li><li><a href="cost.py">cost.py</a></li><li><a href="cost.txt">cost.txt</a></li></ul>
+<footer><a href="https://github.com/GhoulRabbit/annihilation-moving-trap-conjecture/blob/v3.0/README.md">Notes and verification</a> · <a href="https://ghoulrabbit.github.io/zh/">论文总目</a></footer>
 </main></body></html>

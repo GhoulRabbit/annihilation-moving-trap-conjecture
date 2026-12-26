@@ -1,14 +1,14 @@
 # Verification of the moving-trap estimates
 
-The proof in the paper is analytic. These reproducible checks cover finite examples and algebraic formulas. They do not formalize the infinite-volume argument or the asymptotic estimates.
+The proof in the paper is analytic. These reproducible checks cover finite examples, algebraic formulas and the interval certificate for the trial cost. They do not formalize the infinite-volume argument or the asymptotic estimates.
 
 From the directory containing `paper.tex`, run
 
 ```
-python checks.py --verify
+python fixed.py --verify
 ```
 
-Python 3.12.14 with the standard library was used for the archived results. Leave assertions enabled. The command recomputes the examples, checks them against `results.json`, runs the independent interval certificate in `cost.py`, and compares its output with `cost.txt`. A successful run prints `All checks passed.`, 46,404 one-label updates, 58,586 rational checks and the integral certificate. To inspect the examples alone, run `python checks.py`.
+Python 3.12.14 with the standard library was used for the archived results. Leave assertions enabled. The command invokes the earlier checks, recomputes the examples, checks them against `results.json`, runs the independent interval certificate in `cost.py`, and compares its output with `cost.txt`. A successful run prints `All checks passed.`, 46,404 one-label updates, 58,586 rational checks and the integral certificate. To inspect the examples alone, run `python checks.py`.
 
 ## One-particle coupling
 
@@ -34,6 +34,16 @@ The 4,821 additional rational checks in version 2 cover the following calculatio
 * In 1,575 examples the product rule for the weighted current equation in Section 9 is checked on the values and derivatives of the weight, the flux and the current.
 * For the equal-speed formula, take a lazy walk with probabilities 1/4, 1/2, 1/4 and mesh equal to the square root of 2/n. Its n-step kernel has squared norm `binom(4n,2n)/16^n`. Five cases compare the binomial identity with direct summation. In seven cases up to n = 4096 the square of the discrete minimum, given by `1/(2*n*norm2**2)` with `norm2` the squared norm, lies strictly between pi and `pi*(1+1/(4n))`. The tests enclose pi by rational alternating sums in Machin's formula. The displayed coefficients use decimal rounding.
 
+## Fixed bias and the charge action
+
+The additional file `fixed.py` runs the following exact checks and compares the output with `fixed.txt`.
+
+* In each of 46,656 six-jump histories on two sites an A is set aside after the first jump. The sum of the B lifetime extensions is at most the remaining time, and the number of extended labels at any one step is at most one. The script finds 4,140 histories with more than one extended lifetime in total. It removes all later B visitors to one site from the initial state and verifies absence of any later B visitor in the modified background, including the moment of death.
+* The binomial factors in the Poisson insertion and removal calculation are checked on 570 choices of counts and intensities.
+* The common diffusivity of the sum and difference, the weighted bound on the difference drift, and the cell energy bound are tested on 13,552 choices of slopes, charges and drift.
+
+The infinite-volume construction, the limiting trajectory, the path large deviation principle and the survival exponent are proved analytically in the manuscript.
+
 ## Typesetting
 
-Run `xelatex -interaction=nonstopmode -halt-on-error paper.tex` twice in the manuscript directory. The PDF was built with TeX Live 2024, Times New Roman and TeX Gyre Termes Math.
+Run `xelatex -interaction=nonstopmode -halt-on-error paper.tex` three times in the manuscript directory. The PDF was built with TeX Live 2024, Times New Roman and TeX Gyre Termes Math.

@@ -1,0 +1,5 @@
+Six-jump histories: 46656
+Histories extending more than one B lifetime: 4140
+Maximum number of B lifetimes extended: 2
+Paired Poisson change-of-count identities: 570
+Two-phase and control identities: 13552
