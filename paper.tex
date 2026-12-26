@@ -1,0 +1,1182 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[hmargin=27mm,top=23mm,bottom=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,needspace,fontspec,unicode-math,microtype}
+\usepackage[hidelinks]{hyperref}
+\setmainfont{Times New Roman}
+\setmathfont{texgyretermes-math.otf}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{6bp}
+\setlength{\parindent}{1.15em}
+\raggedbottom
+\widowpenalty=6500
+\clubpenalty=6500
+\AtBeginDocument{\fontsize{12bp}{19bp}\selectfont}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\dd}{\,d}
+\newcommand{\norm}[1]{\left\|#1\right\|_E}
+\newcommand{\pnorm}[2]{\left\|#1\right\|_{L^{#2}(\PP)}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cov}{\operatorname{Cov}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\law}{\Longrightarrow}
+\newcommand{\dt}{\partial_t}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\cX}{\mathcal X}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cp}{C_*}
+\newcommand{\Law}{\mathop{\rm Law}}
+\newcommand{\var}{\operatorname{Var}}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\Z}{\mathbb Z}
+\hypersetup{pdftitle={The moving-trap conjecture for two-species annihilation},pdfauthor={Zirun Nie},pdflang={en}}
+\begin{document}
+\begin{center}
+{\fontsize{19bp}{23bp}\selectfont\bfseries The moving-trap conjecture for\\ two-species annihilation\par}
+\vspace{6pt}{\large Zirun Nie\par}
+{\small Qiuzhen College, Tsinghua University\par}
+\vspace{3pt}Version 1.0, 27 December 2026
+\end{center}
+
+\noindent\textbf{Abstract.}
+The conjecture of Drewitz, Gärtner, Ramírez and Sun on the minority
+density in two-species annihilation holds in every dimension $d\ge2$
+and fails in dimension one for every pair of positive unequal Poisson
+intensities. For $d\ge2$ the negative logarithm of the density is
+asymptotic to that of the survival probability among independent
+moving traps at the excess density $\delta$. This gives
+$\pi b\delta\,t/\log t$ in dimension two, where $b$ is the majority
+jump rate. On the line a spatial change of initial intensities gives a
+strictly smaller cost. At a two-to-one initial Poisson intensity ratio
+the logarithmic cost is at most $9-6\sqrt2$ times the prediction in
+the limit superior. On the line the cost is of order $\delta^2\sqrt t$ near balance. We allow different positive jump
+rates and either instantaneous annihilation or any fixed positive
+reaction rate. The proof compares the effect of a death on future
+encounters to an optimal stopping problem for walks of two speeds.
+
+\section{Minority decay and the excess density}\label{sec:rates}
+
+Drewitz, Gärtner, Ramírez and Sun~\cite[Section 1.3.3]{DGRS}
+asked whether the logarithmic decay constant in the unequal-density
+reaction $A+B\to\varnothing$ can be read off from a single walker
+surviving among Poisson traps. They proposed using the
+initial excess of the majority over the minority as the trap intensity. Their conjecture
+concerns independent Poisson initial counts, equal jump rates and
+instantaneous reaction. In that setting Bramson and
+Lebowitz~\cite{BL} had determined the orders $\sqrt t$, $t/\log t$
+and $t$ for the negative logarithm of the minority density in
+dimensions one, two and three or higher, respectively.
+
+Near balance most majority walkers disappear in collisions. Retaining
+all their free paths would lead to too fast a decay. Even after waiting for the minority to
+become sparse, one must account for collisions of surviving majority
+walkers with other minority particles. A single such collision may
+remove a walker about to reach the tagged particle. In addition, on the
+line changing the initial excess in a diffusive interval costs as much in
+order as avoiding the traps. This second mechanism changes the answer.
+
+\subsection{The particle systems}
+
+On $\Z^d$ particles of types $A$ and $B$ make independent continuous-time
+simple symmetric walks at total jump rates $a,b>0$. Each co-located
+opposite pair annihilates at rate $\kappa\in(0,\infty)$, independently
+of other pairs. We include $\kappa=\infty$, immediate pairwise
+cancellation on contact, including at time zero. Let $A_t(x),B_t(x)$
+be the live counts and $\rho(t)=\EE A_t(0)$. We take either of the
+following independent initial laws across sites.
+\begin{itemize}
+\item In the Poisson law the two counts before any cancellation are
+independent Poisson variables of means $0<\alpha<\beta$.
+\item In the sign law each site carries a single $A$ with probability
+$\alpha=p\in(0,1/2)$ and a single $B$ otherwise, with $\beta=1-p$.
+\end{itemize}
+Write $\delta=\beta-\alpha$. For $v>0$ let $S_v(t)$ be the annealed
+survival probability up to $t$ of one rate-$a$ walker among independent
+rate-$b$ walkers started from a Poisson field of intensity $v$, with
+the same pair reaction rate $\kappa$. Here annealing includes the
+initial field, all walks and the reaction clocks.
+By~\cite[Theorem 1.1]{DGRS},
+\begin{equation}\label{eq:trap}
+ -\log S_v(t)\sim
+ \begin{cases}
+ v\sqrt{8bt/\pi},&d=1,\\
+ \pi b v\,t/\log t,&d=2,\\
+ \lambda_d(a,b,\kappa,v)t,&d\ge3,
+ \end{cases}
+\end{equation}
+where $\lambda_d$ is the positive finite annealed Lyapunov exponent.
+
+\begin{theorem}\label{th:rates}
+For either initial law and all the indicated rates, if $d\ge2$ then
+\[
+ \lim_{t\to\infty}\frac{\log\rho(t)}{\log S_\delta(t)}=1 .
+\]
+In dimension one, for the Poisson law and every $0<\alpha<\beta$,
+\begin{equation}\label{eq:strict}
+ \limsup_{t\to\infty}\frac{\log\rho(t)}{\log S_\delta(t)}
+ \le 1-(2-\sqrt2)\frac{\min\{\alpha,2\sqrt\alpha(\sqrt\beta-\sqrt\alpha)\}}{\delta}<1.
+\end{equation}
+In particular, when $\beta=2\alpha$ this ratio has limit superior at
+most $9-6\sqrt2<0.515$. For either law on the line, $-\log\rho(t)\asymp\sqrt t$ at fixed
+positive bias. As $\delta\downarrow0$,
+\begin{equation}\label{eq:order}
+ c\delta^2\le
+ \liminf_{t\to\infty}\frac{-\log\rho(t)}{\sqrt t}
+ \le\limsup_{t\to\infty}\frac{-\log\rho(t)}{\sqrt t}
+ \le C\delta^2,
+\end{equation}
+where $c,C>0$ may be chosen uniformly for Poisson intensities in any
+fixed compact subinterval of $(0,\infty)$ and for the sign law near
+$p=1/2$. In each time limit the initial law and the rates are fixed.
+\end{theorem}
+
+The integral bound \eqref{eq:cost} below proves
+\eqref{eq:strict} without assuming that a limiting constant exists on
+the line. Determining the exact one-dimensional rate remains open here.
+
+\subsection{Unequal speeds and the comparison method}
+
+Johnson, Junge, Lyu and Sivakoff~\cite[Section 1]{JJLS} record the
+predicted extension of the logarithmic orders to unequal jump rates
+in their equation~(2) and the discussion following~(3).
+Theorem~\ref{th:rates} gives these orders for two positive speeds.
+In $d\ge3$ the coefficient has order $\delta$ near balance by the
+stationary-target lower bound in~\cite[Theorem 1.1]{DGRS} and Jensen's
+inequality applied to the number of possible contacts. Indeed the
+mean number of distinct free traps hitting a moving target is at most
+$\delta(1+(a+b)t)$ by counting contacts at time zero and at jumps.
+Our assumption $b>0$ excludes stationary holes, for which different
+decay laws arise.
+
+The analysis of unequal diffusivities by Qiu~\cite{Qiu} treats the
+balanced limit, the crossover near balance and occupation times.
+In particular the proof of Theorem~5 there gives bounds of every
+polynomial order for the minority tail with biased signs. We give
+the short preliminary argument for our two initial laws in
+Section~\ref{sec:fields}. Here the main issue is the exponential
+scale and its leading constant at a fixed bias.
+
+To explain the comparison, prescribe finitely many times and positions
+of a target. Let $f(s,x)$ be the probability that a free majority
+walker starting there will hit one of the remaining observations.
+If a minority walker kills a majority walker at $(s,x)$, the loss
+of a potential hit has conditional probability $f(s,x)$. At equal
+speeds $f$ decreases in conditional expectation along a minority path.
+At different speeds we bound how much the minority walker can gain
+by choosing when to stop. Proposition~\ref{prop:stop} gives a loss
+strictly smaller than a logarithm, uniformly in the number of target
+observations. In the plane a full logarithm would use up the entire
+gain from the small probability of hitting the target after a time gap.
+Sections~\ref{sec:restart} and~\ref{sec:upper} convert the stopping
+estimate into an exponential comparison. Section~\ref{sec:lower} proves
+the reverse bound. Sections~\ref{sec:line} and~\ref{sec:tilt} treat the
+distinct effects of crossings and initial imbalances on the line.
+\section{Local estimates after a fixed initial bias}\label{sec:fields}
+
+The generator of the rate-one walk is
+$\Delta h(x)=(2d)^{-1}\sum_{y\sim x}(h(y)-h(x))$.
+Write $P_s=e^{s\Delta}$ and $p_s(x)=P_s(0,x)$.
+We use $p_s(x)\le p_s(0)\le C(1+s)^{-d/2}$ and
+$p_s(x)\ge c_M s^{-d/2}$ for $s\ge1$, $|x|\le M\sqrt s$,
+by Fourier inversion and the local central limit theorem.
+In estimates, $c,C$ denote positive constants which may change from
+line to line. Unless indicated otherwise they may depend on all fixed
+model parameters. Write $\langle f,g\rangle=\sum_x f(x)g(x)$.
+
+\subsection{One-particle discrepancies}
+
+We recall the coupling by labelled paths and discrepancies
+from~\cite{CRS}, giving the details needed for both reaction rules.
+In a finite system attach to each particle a free walk and a continuous
+random priority, independently. For instantaneous reactions kill an
+arrival at an opposite stack together with the resident of highest
+priority. At time zero remove the highest priorities within each
+colour up to the common number of pairs. For finite $\kappa$ use
+independent Poisson clocks of rate $\kappa$ for all opposite pairs,
+effective only while both are alive and together. In both constructions
+the counts have the required law. We group all randomness by starting
+site, storing each pair clock at the starting site of the $A$ label
+and indexing it by both labels. Label slots at every site are indexed
+before sampling the initial counts. The resulting inputs are
+independent across sites.
+
+Adding one $A$ keeps the set of living $A$ labels larger by inclusion
+and the set of living $B$ labels smaller. A common arrival into a stack
+with an extra resident either removes the same resident in both systems,
+or removes the extra one in place of the usual victim. The latter then
+carries the discrepancy. If just one stack is empty, the arriving
+particle can itself become the discrepancy. A collision of an extra
+label with a common label, by a jump or a pair clock, can transfer
+the discrepancy to the opposite colour. In every case there is exactly
+one differing live label and its site is the unit discrepancy of the
+signed fields $\xi=A-B$. The same argument applies with colours
+reversed.
+
+The discrepancy changes position only when its carrier jumps.
+Transfers under other jumps or clock rings occur at the same site.
+Revealing the paths progressively, the rate of moving is at most
+$a\vee b$ and the direction upon moving is uniform. Thus if $X_0=x$,
+for $t\ge1$,
+\begin{equation}\label{eq:disp}
+ \PP\!\left(\sup_{s\le t}|X_s-x|\ge r\right)\le C e^{-cr/\sqrt t}.
+\end{equation}
+Use the coordinate exponential supermartingales with parameters
+$\pm t^{-1/2}$. This holds conditionally on initial counts and
+priorities. For bounded times the tail is also bounded by that of a
+Poisson variable with parameter $(a\vee b)t$ at the number of steps
+needed to travel distance $r$.
+
+Finite systems on expanding starting boxes define the lattice process.
+For a fixed observation box and time horizon, sum \eqref{eq:disp}
+over successively added outside particles. The expected number of
+changes to the observed histories is finite, and the expected number
+from additions beyond distance $r$ tends to zero. Thus local histories
+stabilize almost surely and the limit is translation invariant for homogeneous inputs.
+Single-label histories also stabilize by restricting first to a large
+box containing the path up to the time horizon. At any fixed time
+occupations have uniformly bounded exponential moments by domination
+by free counts. The same construction can be restarted at a fixed
+time using fresh increments, by truncating first to labels in a large
+box at restart and using \eqref{eq:disp} and the bounded means for the
+rest. These arguments also apply to nonconstant initial intensities
+with a common upper bound. For homogeneous inputs each species
+density equals the expected number of survivors per starting site
+by translation invariance, and is nonincreasing. Since each death of
+a pair removes one label of each species at the same site, the mean
+losses per site agree by translation invariance. Hence
+\[
+ \EE B_s(0)=\rho(s)+\delta.
+\]
+
+We will use two elementary forms of concentration. On $n$ starting
+sites let $Z$ be a weighted sum of one species, or of the signed field,
+at a fixed time, with weights bounded in absolute value by one. Then
+\begin{equation}\label{eq:bounded}
+ \PP(|Z-\EE Z|\ge r)\le 2\exp(-c\min(r^2/n,r)).
+\end{equation}
+In fact resampling a site changes the statistic by at most the
+total number of old and new particles there. Expose sites successively.
+Each difference of the conditional expectations is the conditional
+mean of the difference under resampling. Given the previous inputs its
+absolute value has a uniformly bounded exponential moment by Jensen's
+inequality. Taylor expansion at zero bounds the conditional moment
+generating function by $e^{C\lambda^2}$ for $|\lambda|\le c$,
+giving \eqref{eq:bounded}. The constants depend only on upper bounds
+on initial intensities.
+
+In a cube $Q$ of side $R$, for $s\le K R^2$ and fixed $u>0$, this gives
+\begin{equation}\label{eq:meso}
+ \PP\!\left(\left|\sum_{x\in Q}(\xi_s(x)+\delta)\right|>uR^d\right)
+ \le C_{m,K,u} R^{-m}\qquad(m>0).
+\end{equation}
+Truncate to starting sites within $R\log^2(2+R)$ of the cube.
+The expectation of the absolute change is smaller than every power
+of $R^{-1}$ by \eqref{eq:disp} with horizon $\max(1,KR^2)$.
+Apply \eqref{eq:bounded} to the retained sites.
+
+\subsection{A preliminary bound for the minority}
+
+We include the following version of the encounter argument in
+Qiu~\cite[Sections 2 and 5]{Qiu} so that the input to the exponential
+estimates is explicit for both initial laws.
+
+\begin{lemma}\label{lem:rough}
+For fixed $\delta>0$ and every $m>0$, $\rho(s)\le C_m(1+s)^{-m}$.
+\end{lemma}
+
+\begin{proof}
+Restart at time $s$. In a cube of side $R$ suppose there are $n$
+particles of type $A$ and $l$ of type $B$ with $l-n\ge\delta R^d/2$.
+Use their future free paths and, for each opposite pair, give its
+edge weight equal to the number of pair-clock rings during coincidence
+in $[R^2,2R^2]$ after restart. For instantaneous reactions use auxiliary
+independent clocks of rate one. Every edge of positive weight has
+at least one endpoint dead by the end of the interval. Write $Y$ for
+the sum of weights and $D_i$ for the weighted degree of vertex $i$.
+With $h=R^{2-d}$ and $g=1+\int_0^{2R^2}p_{(a+b)v}(0)\dd v$,
+\[
+ \EE Y\ge c n l h,\qquad
+ \EE\sum_i D_i^2\le C n l\big(hg+(n+l)h^2\big)
+\]
+conditionally on the initial positions at restart. The first bound is
+the lower heat kernel estimate for the relative walk. For one edge,
+integrate the probability of coincidence at two ordered times, using
+the return probability from the first coincidence, and include the
+Poisson diagonal. This gives the $Chg$ bound. For two distinct edges
+at one vertex, condition on its entire path. The other walkers and
+pair clocks are independent and each conditional expected weight is
+at most $Ch$ by the heat kernel upper bound.
+
+If $D$ vertices die, then $Y^2\le D\sum_i D_i^2$. Cauchy--Schwarz
+gives $\EE D\ge c n l/(g/h+n+l)\ge c' n$ for all sufficiently large
+$R$ depending on $\delta$, since $g/h=o(R^d)$. Here $c'>0$ is
+independent of $R,s$. Thus, taking $R=\lfloor\sqrt{\eta s}\rfloor$
+for fixed $0<\eta<1$, \eqref{eq:meso} and the bounded second moments
+give
+\[
+ \rho((1+2\eta)s)\le (1-c'/2)\rho(s)+C_{j,\eta}s^{-j}
+ \qquad(j>0).
+\]
+Indeed the expected number of deaths of particles starting in the cube
+at restart is twice the density drop times the cube volume. The bad
+cubes cost less than any power by Cauchy--Schwarz. For a prescribed
+$m$ choose $\eta$ small enough that $(1-c'/2)(1+2\eta)^m<1$
+and take $j>m$. Iteration proves the claim.
+\end{proof}
+\section{A stopping estimate for two different walk speeds}\label{sec:stopping}
+
+Let $t\ge2$, $0<\eta<1$ fixed, $s_0\le\eta t/2$, and
+$\eta t\le u_1<\cdots<u_n\le t$. Choose arbitrary sites $z_i$ and probabilities $0<r_i\le1$.
+At each observation a walker at $z_i$ registers a hit independently
+with probability $r_i$, with fresh tests for every walker and time.
+For a free $B$ path let $f(s,x)$ be its probability, starting at
+$(s,x)$, of registering a hit at one of the indicated times
+$u_i\ge s$. Write $w_i$ for $r_i$ times the probability, starting at $(u_i,z_i)$,
+of missing all the later observations. The last hit gives
+\begin{equation}\label{eq:last}
+ f(s,x)=\sum_{u_i\ge s}w_i p_{b(u_i-s)}(x-z_i),\qquad
+ H=\sum_x f(s_0,x)=\sum_i w_i .
+\end{equation}
+Only past observation times are removed from the sum. In particular
+$f$ is left continuous in $s$ with a downward jump to its right at
+each observation.
+
+Now let $X$ have rate $a$, started at $(s_0,x)$. Define
+\[
+ W(x)=\sup_{\tau}\EE_{s_0,x}^{a} f(\tau,X_\tau),
+ \qquad s_0\le\tau\le t,
+\]
+where $\tau$ runs over stopping times. If $a=b$ this equals $f(s_0,x)$.
+With unequal rates a particle may increase the probability in expectation of
+a future hit by choosing when to switch speeds. We need the loss to be
+strictly smaller than a logarithm.
+
+\begin{proposition}\label{prop:stop}
+There is $\theta=\theta(a,b,d)\in(0,1)$ such that, with
+$L=\log(2+t)$,
+\begin{equation}\label{eq:stop}
+ \|W\|_1\le C_\eta H L^{1-\theta},\qquad
+ \|W\|_\infty\le C_\eta H L^{1-\theta}t^{-d/2}.
+\end{equation}
+The constants are independent of $n$, the times and the sites.
+\end{proposition}
+
+\begin{proof}
+For a sufficiently small $c>0$ put
+$r_v(y)=(1+v)^{-d/2}\exp(-c|y|/\sqrt{1+v})$.
+We first verify the heat kernel interpolation
+\begin{equation}\label{eq:inter}
+ p_{bv}(y)\le C p_{av}(y)^\theta r_v(y)^{1-\theta}.
+\end{equation}
+In one coordinate the two directional Poisson means are $qv/(2d)$
+for speed $q$. For $v>0$, tilting to mean $m=|y_j|$ costs
+\[
+ I_q(m)=m\operatorname{arsinh}(dm/(qv))
+       -\sqrt{m^2+(qv/d)^2}+qv/d .
+\]
+The mass at the new mean is comparable to $(1+m+v)^{-1/2}$,
+with constants depending on $q,d$. Indeed the tilted Poisson means
+are $l+m,l$, where $2l+m=\sqrt{m^2+(qv/d)^2}$. The maximum point
+mass of the larger Poisson variable gives the upper bound. Restrict the
+smaller one to values within $2\sqrt{l+1}$ of its mean and use Stirling's
+bounds for the required value of the larger one. If $l+m$ is bounded
+take the smaller variable equal to zero.
+Integrating the derivative $\operatorname{arsinh}(dm/(qv))$ from zero
+shows $I_b\ge \min(1,a/b) I_a$ and
+$I_b\ge c'\min(m^2/v,m)$. Choose $\theta<\min(1,a/b)$.
+The remaining exponential dominates the spatial factor of $r_v$.
+Multiplication over coordinates proves \eqref{eq:inter}, including
+$v=0$ by inspection.
+
+Replace $p_{b v}$ in \eqref{eq:last} by $p_{av}$ and by $r_v$ to
+obtain $f_a$ and $g$. Hölder's inequality twice gives
+\begin{equation}\label{eq:interpW}
+ W(x)\le C f_a(s_0,x)^\theta
+ \left(\EE^a_{s_0,x}\sup_{s_0\le s\le t} g(s,X_s)\right)^{1-\theta},
+\end{equation}
+because $f_a(s,X_s)$ is a supermartingale. More explicitly each
+summand, kept up to its observation time and then set to zero,
+is a conditional probability up to that time.
+
+For one $u_i$ group the times by $1+u_i-s\in[h,2h]$, $h=1,2,4,\ldots$.
+At the left endpoint $s_1$ of the resulting interval, conditional on
+$X_{s_1}=y$, the expected supremum of $r_{u_i-s}(X_s-z_i)$ on this
+interval is bounded by
+\[
+ C h^{-d/2}e^{-c'|y-z_i|/\sqrt h}.
+\]
+Indeed the maximal displacement in time $2h$ has a bounded exponential
+moment after division by $\sqrt h$, at sufficiently small parameter.
+This bound has $\ell^1$ norm at most $C$ as a function of $y$. Averaging
+from $s_0$ keeps this norm bounded and gives supremum norm at most
+$C_\eta t^{-d/2}$. If $h<\eta t/8$ use $s_1-s_0\ge\eta t/4$,
+and otherwise use the displayed bound directly.
+Summing over the $O(L)$ intervals and the sites with weights $w_i$,
+then applying \eqref{eq:interpW} with Hölder in space, proves
+\eqref{eq:stop}. Here $\|f_a(s_0,\cdot)\|_1=H$ and its supremum norm
+is at most $C_\eta t^{-d/2}H$ by the time gap.
+\end{proof}
+
+The next consequence allows all stopping decisions to use the joint
+history. Suppose that finitely many independent rate-$a$ paths start
+at $x_j$ at time $s_0$ and are stopped at times $\tau_j\le t$ in
+their joint filtration, possibly enlarged by independent data.
+For $\lambda>0$ and $0\le u\le1$ we have
+\begin{equation}\label{eq:joint}
+ \EE\exp\left(\lambda u\sum_j f(\tau_j,X^j_{\tau_j})\right)
+ \le \exp\left((e^\lambda-1)u\sum_j W(x_j)\right).
+\end{equation}
+On a finite time grid, let $V_j$ be the one-path optimal stopping
+value process for reward $f$. Backward induction gives a nonnegative
+supermartingale dominating this reward. The product of
+$1+(e^\lambda-1)uV_j$, each stopped at its own grid time, is a
+supermartingale by conditional independence of the next increments.
+Use $e^{\lambda u f}\le1+(e^\lambda-1)u f$. For general times round
+them up on finer grids containing all observation times. Right
+continuity of the paths and the inclusion of every observation time
+give convergence of the rewards, including stops exactly at an
+observation. Each initial grid value is bounded by $W(x_j)$. This
+proves \eqref{eq:joint}. The same inequality holds for a countable
+family by taking finite subproducts and monotone limits.
+\section{Suppressing the contribution of the remaining minority}
+\label{sec:restart}
+
+In this section $d\ge2$. Put
+\[
+ T=\begin{cases} t/\log t,&d=2,\\t,&d\ge3,\end{cases}
+ \quad L=\log(2+t),\quad
+ s_0=L^\gamma,\quad R=\lceil s_0^2\rceil ,
+ \qquad 0<\gamma<\theta/(4d),
+\]
+where $\theta$ is from Proposition~\ref{prop:stop}.
+All estimates below are for fixed initial laws, rates and positive
+$\eta$, as $t\to\infty$.
+
+\begin{lemma}\label{lem:restart}
+Suppose a deterministic nonnegative weight $h$ satisfies
+\begin{equation}\label{eq:weights}
+ \|h\|_1\le C T L^{1-\theta},\qquad
+ \|h\|_\infty\le C T L^{1-\theta}t^{-d/2}.
+\end{equation}
+Then for each fixed $K>0$,
+\[
+ \log\EE e^{K\langle h,A_{s_0}\rangle}=o(T)
+\]
+uniformly in $h$.
+\end{lemma}
+
+\begin{proof}
+The key inequality is $R^d\|h\|_\infty=o(1)$. In dimension two the
+strict saving $L^\theta$ in Proposition~\ref{prop:stop} gives precisely
+the room needed here.
+
+Call a free path long if its number $J$ of jumps up to $s_0$ exceeds
+$R$. For each $x$, run a finite system retaining only short $B$ paths
+originating within distance $R$ of $x$ and short $A$ paths originating
+within distance $4R$ of $x$. Use maximum distance in this proof.
+Let $U_x$ denote its final $A$ count at $x$. Then
+\begin{equation}\label{eq:cut}
+ A_{s_0}(x)\le U_x+
+ \sum_{\text{long }A\text{ paths }i}
+ \ind\{i\text{ visits the }2R\text{ box about }x\text{ by }s_0\}.
+\end{equation}
+Indeed, remove all omitted $B$ paths first, which can only increase
+the $A$ count. All remaining $B$ paths lie in the $2R$ box. An $A$
+path missing it has no effect. Restoring each omitted long $A$ path
+which visits it changes the count by at most one. This comparison
+may first be made with finitely many starting particles and then
+passed to the limit.
+
+For every $m>0$,
+\begin{equation}\label{eq:small}
+ \EE U_x\le C_m L^{-m}.
+\end{equation}
+To see this, retain all $A$ paths and first delete the $B$ paths
+originating outside the $R$ box, irrespective of their jumps.
+The mean increase at $x$ is bounded by summing \eqref{eq:disp}
+over the deleted labels. This is $O_m(L^{-m})$.
+Deleting long $B$ paths from inside the box costs in expectation
+at most $CR^d\PP(\operatorname{Pois}(b s_0)>R)$.
+Deleting $A$ paths can only decrease the resulting count.
+Use Lemma~\ref{lem:rough} for the original mean at $s_0$.
+
+The variables $U_x$ have uniformly bounded exponential moments by
+free domination. In any one of $M=(8R+1)^d$ residue classes modulo
+$8R+1$ in each coordinate they are independent. Hölder's inequality
+among classes yields
+\[
+ \log\EE e^{2K\sum_x h(x)U_x}
+ \le M^{-1}\sum_x\log\EE e^{2KMh(x)U_x}
+ \le C_K\sum_x h(x)(\EE U_x)^{1/2}=o(T).
+\]
+For the last inequality use $2KM\|h\|_\infty\le1$ for large $t$ and
+Cauchy--Schwarz, followed by \eqref{eq:small}.
+
+The contribution of one long path started at $y$ to the weighted
+error in \eqref{eq:cut} is at most
+\[
+ Q_y=\ind_{\{J>R\}}\sum_{j=0}^J
+       \sum_{|x-y-S_j|_\infty\le2R} h(x),
+\]
+where $S_j$ is its displacement at jump $j$ and $S_0=0$.
+For a common displacement sequence,
+$\sum_y Q_y\le C R^d\|h\|_1(J+1)\ind_{\{J>R\}}$, while
+$2K Q_y\le J+1$ for large $t$. Independence at time zero and
+the Poisson generating function, or $1+u\le e^u$ for the sign law,
+bound the log moment at $2K$ of the total error by
+\[
+ C_K R^d\|h\|_1
+ \EE[(J+1)e^{J+1}\ind_{\{J>R\}}]=o(T),
+ \qquad J\sim\operatorname{Pois}(a s_0).
+\]
+This proves the lemma by Cauchy--Schwarz.
+\end{proof}
+
+\begin{lemma}\label{lem:charge}
+With $f,H$ as in \eqref{eq:last}, take $u\in[0,1]$ with $uH\le C T$
+and let $h=u f(s_0,\cdot)$. For each fixed $K>0$,
+\begin{equation}\label{eq:charge}
+ \log\EE e^{-K\langle h,B_{s_0}\rangle}
+ \le -K\delta uH+o(T)
+\end{equation}
+uniformly over all choices.
+\end{lemma}
+
+\begin{proof}
+We have $\|h\|_1=uH$, $\|h\|_\infty\le C_\eta Tt^{-d/2}=o(1)$.
+Put $g(x)=\sum_{y\sim x}|h(y)-h(x)|$.
+The time gap gives $\|g\|_1\le C_\eta T/\sqrt t$ and
+$\|g\|_\infty\le C_\eta Tt^{-(d+1)/2}$. Indeed, in one coordinate
+the walk kernel is symmetric unimodal, so the $\ell^1$ norm of a
+unit difference is twice the value at zero. One may see unimodality
+by approximating the walk with lazy symmetric steps and convolving
+symmetric unimodal sequences. Use the product kernel for the first
+bound and split the semigroup into halves for the second.
+
+Since $-B_{s_0}\le\xi_{s_0}$, start with $\langle h,\xi_0\rangle$.
+Its mean is $-\delta uH$ and the log moment of its centered version
+at any fixed parameter is $O(\sum h(x)^2)=o(T)$, by independence.
+Each actual jump of either colour changes this statistic by at most
+$g$ at its departure site, even at annihilation. Bound the total
+absolute change by the sum along all free walks. For one such
+walk starting at $y$ put $Q_y=\sum_{j<J}g(y+S_j)$ with $J$ the
+number of jumps by $s_0$. Then
+$\sum_y Q_y=J\|g\|_1$ for common displacements and
+$Q_y\le J\|g\|_\infty$. As in Lemma~\ref{lem:restart}, the log moment
+of the total at a fixed positive parameter $K'$ is at most
+\[
+ C_{K'}\|g\|_1\EE[J e^{K'J\|g\|_\infty}]
+ \le C_{K'}s_0\|g\|_1=o(T).
+\]
+Combining by Cauchy--Schwarz proves \eqref{eq:charge}.
+\end{proof}
+\section{The upper bound by moving traps}\label{sec:upper}
+
+Fix $d\ge2$ and retain the notation of Sections~\ref{sec:stopping}
+and~\ref{sec:restart}. We compare occupancy along any prescribed
+path to the number of distinct free walkers hitting it. The issue is
+that a $B$ which would have hit the path can have been killed earlier
+by an $A$ anywhere in space.
+
+\begin{proposition}\label{prop:avoid}
+For each fixed $\eta>0$, $0<\eps<1$ and $M>0$, uniformly over all
+finite observations as in \eqref{eq:last},
+\begin{equation}\label{eq:avoid}
+ \log\EE\!\left[A_{s_0}(0)\prod_i(1-r_i)^{B_{u_i}(z_i)}\right]
+ \le -(1-\eps)\delta\min(H,MT)+o(T).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Set $u=\min(1,MT/H)$. Continue the free paths of the particles
+present at $s_0$ after their possible deaths. Assign independent tests as in Section~\ref{sec:stopping}, including
+tests on free continuations after death. Let $N$ be the number
+of distinct $B$ paths registering a hit and $D$ the number
+doing so after their death, counting just the hits strictly after
+death. A death at any specified observation time has probability zero.
+The product in \eqref{eq:avoid}, with $0^0=1$, is the conditional
+probability that no live $B$ registers a hit. On this event $N=D$. For $K>0$,
+conditional independence at restart and Lemma~\ref{lem:charge} yield
+\begin{align}
+ \EE e^{-KuN}
+ &\le\EE\exp\left(-(1-e^{-K})u\langle f(s_0,\cdot),B_{s_0}\rangle\right)
+ \nonumber\\
+ &\le\exp\left(-(1-e^{-K})\delta uH+o(T)\right).
+ \label{eq:free}
+\end{align}
+Here $1-e^{-Ku}\ge u(1-e^{-K})$.
+
+We claim that
+\begin{equation}\label{eq:ghost}
+ \log\EE e^{KuD}=o(T)\qquad\text{for every fixed }K>0.
+\end{equation}
+Reveal the actual paths up to death or time $t$. From each death
+position and time one may append an independent fresh $B$ path.
+This gives the same free continuation law, since the death rule never
+examines any future increments. Thus, conditionally on actual histories,
+the indicators contributing to $D$ are independent with probabilities
+$f(s,x)$ at deaths $(s,x)$. The conditional exponential moment is at most
+\[
+ \exp\left((e^K-1)u\sum_{\text{deaths }(s,x)}f(s,x)\right).
+\]
+Each such point is also the stopping position of a distinct $A$.
+For finite $\kappa$ the stopping decision uses the actual reaction
+clocks, independent of the auxiliary tests. For $\kappa=\infty$ it
+uses the jump and priority rules.
+Extend the sum to all $A$ labels present at restart, stopping any
+survivor at $t$. Given the restart data, apply \eqref{eq:joint}
+to their rate-$a$ paths, allowing all $B$ paths as auxiliary data.
+The resulting conditional bound is
+\[
+ \exp\left(C_K u\langle W,A_{s_0}\rangle\right).
+\]
+These conditioning steps can equally be made first for finitely many
+particles. On the lattice one can sample the post-death paths
+independently after the construction, since every finite set of free
+path segments up to death has the finite-system limit.
+For the stopping bound use finite subproducts as in \eqref{eq:joint}.
+Proposition~\ref{prop:stop} gives \eqref{eq:weights} for $uW$, since
+$uH\le MT$. Lemma~\ref{lem:restart} now proves \eqref{eq:ghost}.
+
+Bound $A_{s_0}(0)$ times the indicator of no live hit by
+$A_{s_0}(0)e^{-KuN}e^{KuD}$. Use Hölder with exponent $p>1$
+on the negative exponential, and $2p/(p-1)$ on each other factor.
+By \eqref{eq:free}, \eqref{eq:ghost} and free domination, its log
+expectation is at most
+\[
+ -p^{-1}(1-e^{-pK})\delta uH+o(T).
+\]
+Choose $p$ close to one, then $K$ large.
+\end{proof}
+
+Write
+\[
+ \cC_b(z;I)=\sum_y\PP_y^b(Y\text{ registers a hit on }z\text{ in }I),
+\]
+where $Y$ is a free walk started at time zero. In continuous time
+a hit means contact for $\kappa=\infty$, or a ring of an independent
+rate-$\kappa$ clock during contact for $\kappa<\infty$. By invariance of
+counting measure this quantity depends only on the target path on $I$,
+up to translation in space and time. For a path with finitely many jumps,
+$\cC_b(z;I)$ is finite on bounded intervals, by counting initial
+contacts and contacts at jumps of either path.
+
+On $I=[\eta t,t]$ take nested uniform grids of mesh $\Delta u$ including
+both endpoints. Use $r_i=1$ for instantaneous reaction, and
+$r_i=1-e^{-\kappa\Delta u}$ otherwise. For instantaneous reaction a
+contact is detected on sufficiently fine grids by right continuity.
+For finite reaction the integrated hazard is the limit of Riemann
+sums. Hence $H\to\cC_b(z;I)$ by domination by the continuous contact
+probability. In \eqref{eq:avoid} the product converges to
+\[
+ \cP(z)=
+ \begin{cases}
+ \ind_{\{B_s(z_s)=0\text{ for all }s\in I\}},&\kappa=\infty,\\
+ \exp(-\kappa\int_I B_s(z_s)\dd s),&\kappa<\infty.
+ \end{cases}
+\]
+For finite $\kappa$ the grid tests integrate to the product of the
+survival factors of the individual target pairs, hence to the displayed
+exponential. Local histories have finitely many jumps on compact
+intervals.
+Thus \eqref{eq:avoid} also holds with $\cP(z)$ and $\cC_b(z;I)$.
+Uniformity in the number of observations is essential here.
+
+By translation invariance $\rho(t)$ is the expected number of $A$
+labels present at the origin at $s_0$ which survive to $t$.
+Fix one candidate and condition on its free future path $Z$.
+If it survives, deleting it changes none of the other histories.
+For instantaneous reaction no live $B$ in the deleted system can then
+meet $Z$. At jumps, occupancy is always read after cancellation. In particular, when an arriving $B$ kills a different
+resident, it disappears and that death is unchanged by deletion.
+For finite reaction use independent clocks for each target pair.
+The conditional probability of no effective ring
+with the deleted label in $I$ is precisely $\cP(Z)$ evaluated in the
+deleted system, since its own pair clocks are independent of that
+system. Either way this gives an upper bound on conditional survival.
+Adding an independent replacement $A$ at the same restart point
+can only reduce the set of live $B$ labels, increasing $\cP(Z)$.
+The replacement system has the original conditional law given the
+restart data, independently of $Z$. Summing over candidate labels and
+using \eqref{eq:avoid} gives
+\begin{equation}\label{eq:comparison}
+ \rho(t)\le e^{o(T)}
+ \left(\EE^a_0 e^{-(1-\eps)\delta\cC_b(Z;[0,(1-\eta)t])}
+       +e^{-(1-\eps)\delta MT}\right).
+\end{equation}
+The shifted interval uses independent increments of $Z$.
+
+For an independent Poisson field of rate-$b$ traps of intensity $v$,
+the probability, averaged over the field and the rate-$a$ target, of
+surviving until $r$ with reaction parameter $\kappa$ is exactly
+\[
+ S_v(r)=\EE_0^a e^{-v\cC_b(Z;[0,r])}.
+\]
+By concavity of the power $1-\eps$, $S_{(1-\eps)\delta}(r)
+\le S_\delta(r)^{1-\eps}$. Theorem~1.1 of~\cite{DGRS} gives the
+logarithmic equivalent of $S_\delta$. Taking $M$ large, then letting
+$\eta,\eps$ tend to zero in \eqref{eq:comparison}, yields
+\begin{equation}\label{eq:upper}
+ \liminf_{t\to\infty}\frac{-\log\rho(t)}{T}
+ \ge \begin{cases}
+ \pi b\delta,& d=2,\\
+ \lambda_d(a,b,\kappa,\delta),& d\ge3.
+ \end{cases}
+\end{equation}
+\section{Survival among the majority particles}\label{sec:lower}
+
+We prove the matching lower estimate for $d\ge2$. A first waiting
+interval lets the majority approach its excess density. Starting from
+time zero with all free majority walks would instead charge the full
+initial density.
+
+\subsection{An initial clearing}
+
+Fix $S>0$. Let $R=R(t)\to\infty$ and $Q_R=\{x:|x|_\infty\le R\}$.
+Require that $Q_{3R}$ initially contain no $B$, that the origin have
+exactly one $A$, and that this central $A$ stay still through time $S$.
+The cost is a factor at least $\exp(-C R^d-aS)$ for either initial law.
+Require also that no outside free $B$ enters $Q_{2R}$ by $S$.
+This last event has conditional probability $1-o(1)$ by the Poisson
+tail for displacements in fixed time. The central particle, which we
+tag, survives this interval, and $Q_{2R}$ contains no $B$ at time $S$.
+
+For all $x\notin Q_{2R}$ we have uniformly
+\begin{equation}\label{eq:localB}
+ \EE[B_S(x)\mid\text{conditions}]\le\delta+\rho(S)+o(1).
+\end{equation}
+Indeed, first omit the last condition and delete the stationary tag
+for an upper bound. Off the origin the imposed initial law couples
+to the original one by suppressing interior $B$ particles and, for
+signs, putting $A$ particles in their place. Both changes can only
+decrease $B$. At the origin the deletion leaves a vacant site.
+Relative to the original system this single-site change can increase
+the expected $B$ count at $x$ by at most $C e^{-cR/\sqrt{1+S}}$
+by \eqref{eq:disp}, deleting the old labels one at a time.
+Reinstating the last condition increases the upper bound by a factor
+at most $1+o(1)$. This reasoning also applies to spatially varying
+product laws, with the corresponding unconditioned mean in place
+of $\delta+\rho(S)$.
+
+\subsection{The transient dimensions}
+
+Let $d\ge3$ and take $R=\lceil\log^2 t\rceil$. Given the tag path $z$
+after $S$, let $h_y(z)$ be the probability that a free rate-$b$
+walker from $y$ registers a hit on $z$ within time $t$, with the same
+reaction rule as in Section~\ref{sec:upper}. It suffices to require
+no such hit by any free continuation from time $S$, even extending
+the time horizon from $t$ to $S+t$. For finite reaction this excludes
+a ring in any opposite pair involving the tag during joint occupancy
+of the free paths. For immediate reaction it excludes any such
+contact. Fresh free walks and pair clocks make these avoidance events
+independent given the path and the counts at $S$. Jensen's inequality
+therefore gives the conditional lower bound
+\begin{equation}\label{eq:jensen}
+ \exp\left(-\sum_{y\notin Q_{2R}}
+ \EE[B_S(y)\mid\text{conditions}]\big[-\log(1-h_y(z))\big]\right).
+\end{equation}
+
+Restrict the target to at most $J$ jumps per successive block of
+fixed length $l$. Uniformly over these paths,
+$\sup_{y\notin Q_{2R}}h_y(z)=o(1)$. Indeed on a fixed initial interval
+$[0,U]$ the target stays in a fixed box, which a walk from outside
+$Q_{2R}$ is unlikely to reach. After $U$ count contacts at $U$ and
+entries at jumps of the two walkers. The heat kernel bound gives
+\[
+ C(1+U)^{-d/2}
+ +C\int_U^\infty (1+s)^{-d/2}\dd s
+ +C\sum_{s>U:\ z\ {\rm jumps}}(1+s)^{-d/2}
+ \le C_{J,l}(1+U)^{1-d/2}.
+\]
+Thus the sum of logarithms in \eqref{eq:jensen} is at most
+$(1+o(1))\cC_b(z;[0,t])$. Fix $v>\delta$ and choose $S$ large so
+that $\delta+\rho(S)<v$. The cost of the initial clearing is $e^{-o(t)}$.
+Using subadditivity of $\cC_b$ over adjacent intervals and translation
+invariance on each block, we obtain
+\[
+ \rho(S+t)\ge e^{-o(t)}
+ \left(\EE_0^a\big[e^{-v\cC_b(Z;[0,l])}
+             \ind_{\{\#\text{ jumps in }[0,l]\le J\}}\big]\right)^{\lceil t/l\rceil}.
+\]
+Here we use the expected number of survivors from the origin,
+and extend a last incomplete block. First let $t\to\infty$, then
+$J\to\infty$ and $l\to\infty$. The resulting upper bound on the
+logarithmic rate is $\lambda_d(a,b,\kappa,v)$. Jensen's inequality
+gives $S_v(l)\ge S_\delta(l)^{v/\delta}$, so sending $v\downarrow\delta$
+proves the desired lower estimate.
+
+\subsection{Dimension two}
+
+Take $R=\lceil\log^2 t\rceil$ and confine the tag after $S$ to $Q_R$
+for time $t$. This has probability at least $\exp(-Ct/R^2)$,
+as seen by testing the killed walk semigroup against its product
+cosine eigenfunction with maximum one at zero. Both confinement
+and clearing cost $e^{-o(t/\log t)}$. In \eqref{eq:jensen} replace
+$h_y(z)$ by $q_t(y)=\PP_y^b(\tau_{Q_R}\le t)$ for entrance time
+$\tau_{Q_R}$. It suffices to show
+\begin{equation}\label{eq:disk}
+ \sum_{y\notin Q_{2R}}-\log(1-q_t(y))
+ \le(\pi b+o(1))\,\frac{t}{\log t}.
+\end{equation}
+
+For any fixed $\epsilon>0$ the strong Markov property at entrance
+gives
+\[
+ q_t(y)\inf_{x\in Q_R}\int_0^{\epsilon t}p_{bs}(x)\dd s
+ \le\int_0^{(1+\epsilon)t}p_{bs}(y)\dd s .
+\]
+The infimum is at least $(1-o(1))\log t/(\pi b)$ by the local
+central limit theorem integrated from $\log^6 t$ to $\epsilon t$.
+Summing gives the required bound for the sum of $q_t$ after
+$\epsilon\downarrow0$. For $|y|_\infty\ge\sqrt t/\log^2 t$ the
+right side is $O_\epsilon(\log\log t)$ by
+$p_{bs}(y)\le C(1+s)^{-1}\exp(-c |y|/\sqrt{1+s})$, as in the proof
+of \eqref{eq:inter}. Thus the logarithms there equal
+$(1+o(1))q_t(y)$ uniformly. At the other sites outside $Q_{2R}$,
+one coordinate can avoid the central interval with probability
+at least $c/\sqrt t$ by the reflection principle. Their total
+logarithmic cost is $O(t/\log^3 t)$, proving \eqref{eq:disk}.
+Now take $t\to\infty$ and then $S\to\infty$ in \eqref{eq:jensen}.
+\section{The one-dimensional upper bound}\label{sec:line}
+
+We show that for $d=1$ and $t$ sufficiently large,
+\begin{equation}\label{eq:lineupper}
+ \rho(t)\le e^{-c\delta^2\sqrt t}.
+\end{equation}
+Here and below $c$ may depend on $a,b,\kappa$ and a common upper
+bound for the initial intensities. The threshold for $t$ may depend
+on the initial law. The argument uses the order of sites on the line.
+With finite reaction rates a crossing need not cause a reaction. We
+first show that enough crossings last long enough to be detected.
+
+\subsection{First contacts with a moving particle}
+
+Let $Z$ be a rate-$a$ walk from zero. Set $n=\lceil\sqrt t\rceil$,
+$I_+=[n,2n]\cap\mathbb Z$, $I_-=-I_+$ and
+$J=[-Mn,Mn]\cap\mathbb Z$ with $M$ a sufficiently large fixed integer.
+Take $\lambda=\min(1,\kappa)>0$. Given $Z$, a free walker of rate $b$
+from $y\in I_+\cup I_-$ undergoes the following test. Its first
+contact with $Z$ must precede both its exit from $J$ and time $t/2$
+(allowing equality at $t/2$). From then until either walker next jumps
+or time $t/2$ is reached, require a ring of a rate-$\lambda$ clock.
+Write $h_y(Z)$ for the conditional probability of passing this test.
+
+\begin{lemma}\label{lem:cross}
+With probability at least $1-e^{-cn}$ over $Z$, one of the two
+intervals $I_\pm$ has $\sum_{y\in I_\pm} h_y(Z)\ge cn$.
+\end{lemma}
+
+\begin{proof}
+On either side put unit mass of independent walk law at each starting
+site. For a fixed path $Z$ let $F(s)$ denote the mass having its first
+contact by time $s$ before leaving $J$. If $Z_{t/2}\ge0$, a fixed
+positive fraction of the mass from $I_+$ must have made such a contact
+by $t/2$. Indeed the probability of staying in $J$ and ending strictly
+negative is bounded below uniformly in the initial site by the central
+limit theorem and a maximal displacement bound. Two nearest-neighbour
+paths with reversed order must have met, since simultaneous jumps have
+probability zero. When $Z_{t/2}<0$ use $I_-$.
+
+For each side let $Y_s$ be the mass in contact awaiting the first
+ring, with the test still running. We have $Y_s\le1$ by domination by
+the free walk field started from counting measure. Up to $t/2$,
+\[
+ Y_s=F(s)-(b+\lambda)\int_0^s Y_r\dd r
+              -\int_0^s Y_{r-}\dd N_r ,
+\]
+where $N$ counts jumps of $Z$. Indeed a jump of the target discards
+all pending mass, and first contacts caused by that jump enter through
+$F$. The process $Y$ depends only on the target up to the current time.
+The Poisson exponential martingale and $e^u-1\le(e-1)u$ for
+$0\le u\le1$ imply
+\[
+ \PP\!\left(\int_0^{t/2}Y_{s-}\dd N_s>
+ a(e-1)\int_0^{t/2}Y_s\dd s+v\right)\le e^{-v}.
+\]
+Choose $v$ a sufficiently small constant times $n$ and apply the bound
+on both sides. Since $Y_{t/2}\le1$, on the side with $F(t/2)\ge cn$
+we obtain $\sum h_y(Z)=\lambda\int_0^{t/2}Y_s\dd s\ge c'n$.
+\end{proof}
+
+\subsection{The number of potential reactions}
+
+Restart the system at fixed time $S$ so large that
+$\rho(S)\le\epsilon\delta$, with $\epsilon$ small enough below.
+Translate the time origin to the restart for the tests. As in
+Section~\ref{sec:upper}, consider a candidate $A$ at zero with future
+path $Z$, delete it and then restore an independent replacement.
+Use the original candidate's independent pair clocks against all free
+$B$ continuations, thinning to rate $\lambda$ for the test. For
+instantaneous reaction use independent tests. On survival, every
+tested $B$ that passes must have died in the deleted system by the time
+of the test ring. In particular it must have died in $J$, since it
+remains there until the ring. Each such death requires a distinct
+other $A$ whose free path visits $J$. Adding the replacement leaves
+the free tests unchanged and can only increase this last count.
+Thus we can estimate the necessary inequality between these two counts
+in an ordinary restart system independent of $Z$.
+
+For any fixed weights $0\le h_y\le1$ on an interval of length at most
+$3n$, the sum of either species at time $S$ with these weights differs
+from its mean by more than $r$ with probability at most
+\begin{equation}\label{eq:lineconc}
+ 2e^{-c\min(r^2/n,r)}+e^{-n},\qquad r\ge1 ,
+\end{equation}
+for all sufficiently large $n$. Truncate to starting sites within
+distance $n$ and use \eqref{eq:bounded}. The truncation error in
+expectation and in probability is at most $e^{-2n}$ by the fixed-time
+Poisson version of \eqref{eq:disp}. In particular the constant in
+\eqref{eq:lineconc} is independent of the choice of $S$.
+
+For a target path as in Lemma~\ref{lem:cross}, use these
+weights on the indicated interval. Since $\EE B_S(y)\ge\delta$,
+the conditional mean number of passing paths, given the restart
+configuration and target, is at least $c\delta n$ except with probability
+$O(e^{-c'\delta^2 n})$. The tests of distinct free $B$ paths are
+independent given these data. A Chernoff bound gives at least
+$c_0\delta n$ passing paths outside an event of the same order.
+
+For $A$ paths partition the restart line into intervals
+$[jn,(j+1)n)$, $j\in\mathbb Z$. From the $j$th interval the
+probability of visiting $J$ by $t/2$ is at most $C_M e^{-c|j|}$ by
+\eqref{eq:disp} for a single free walker. For $|j|\le n$ the
+$A$ counts in these intervals are at most
+$2\epsilon\delta n(1+|j|)$ simultaneously except with probability
+$O(e^{-c_\epsilon\delta^2 n})$, by \eqref{eq:lineconc}.
+For $|j|>n$ the expected total number visiting is $O(ne^{-cn})$.
+On this event for the counts, the conditional mean from the retained intervals is at most
+$C_M'\epsilon\delta n$. Fix $\epsilon$ independently of the bias so this is less than
+$c_0\delta n/4$ and apply the upper Chernoff bound. Except with
+probability $O(e^{-c'\delta^2 n})$ the number of visiting $A$ paths
+is strictly less than the number of passing $B$ paths.
+
+Finally multiply the exceptional-event indicator by the number
+$A_S(0)$ of candidates and use Cauchy--Schwarz and free domination.
+This proves \eqref{eq:lineupper}, since survival up to $S+t$ requires
+survival up to $S+t/2$, and $S$ is fixed.
+\section{Initial fluctuations on the line}\label{sec:tilt}
+
+Set
+\[
+ q(y)=\PP_y\left(\min_{0\le s\le1}|W_s|=0\right)
+     =2\Phi(-|y|/\sqrt b),
+ \qquad \ell(y)=-\log(1-q(y)),
+\]
+where $W$ is Brownian motion with variance parameter $b$ and $\Phi$
+is the standard normal distribution function. A free Poisson field
+of density $\delta$ charges $\delta q(y)$ per location in the scaled
+coordinate $y=x/\sqrt t$. The reacting system permits a strictly
+cheaper local choice.
+
+\subsection{A spatial change of initial intensities}
+
+For Poisson initial data choose bounded, strictly positive piecewise
+constant profiles $\alpha',\beta'$ which equal $\alpha,\beta$
+off a compact interval, with finitely many jumps and
+$\alpha'(y)\le\beta'(y)$. Put
+$D(u\mid v)=u\log(u/v)-u+v$. We claim
+\begin{align}
+ \limsup_{t\to\infty}\frac{-\log\rho(t)}{\sqrt t}
+ \le \int_{\R}\big[&D(\alpha'(y)\mid\alpha)+D(\beta'(y)\mid\beta)
+ \nonumber\\
+ &+(\beta'(y)-\alpha'(y))\ell(y)\big]\dd y.
+ \label{eq:tilt}
+\end{align}
+
+Use the product law with parameters $\alpha'(x/\sqrt t)$ and
+$\beta'(x/\sqrt t)$. At fixed time $S$, the unconditioned expected
+$B$ count at $\lfloor y\sqrt t\rfloor$ converges, away from jumps of
+the profiles, to the corresponding homogeneous mean at $S$.
+Indeed a growing box about this site has constant parameters,
+and \eqref{eq:disp} makes the error negligible. These homogeneous
+means tend to $\beta'(y)-\alpha'(y)$ as $S\to\infty$.
+For strict inequality use Lemma~\ref{lem:rough}. At equality one
+may add a small positive intensity of $B$, apply the strict case
+and let the added intensity decrease to zero by monotonicity.
+
+Take $R=\lceil t^{1/3}\rceil$ in the initial clearing of
+Section~\ref{sec:lower} under the tilted law. Confine the tag to
+$Q_R$ in the next time interval of length $t$. These costs are
+$e^{-o(\sqrt t)}$. To account for the change of measure let $L_t$
+be the log density of the tilted initial law with respect to the
+original law. Its expectation under the tilt divided by $\sqrt t$
+tends to the integral of the two entropy terms in \eqref{eq:tilt}.
+Conditioning on the initial clearing changes this expectation by
+$o(\sqrt t)$. Indeed the restrictions in $Q_{3R}$ change it by
+$O(R)$ by the explicit Poisson log density and independence.
+The outside restriction has probability $1-o(1)$, and the outside
+log density has variance $O(\sqrt t)$, so Cauchy--Schwarz applies.
+
+For $|x|>2R$ write $q_t(x)=\PP_x^b(\tau_{Q_R}\le t)$.
+Jensen's inequality as in \eqref{eq:jensen}, now applied to the
+logarithm including $-L_t$, bounds the remaining cost by the
+conditional expectation of $L_t$ plus
+\[
+ \sum_{|x|>2R}\EE[B_S(x)\mid\text{conditions}]
+                [-\log(1-q_t(x))].
+\]
+For fixed $y\ne0$, $q_t(\lfloor y\sqrt t\rfloor)\to q(y)$ by
+the invariance principle. The logarithms in scaled coordinates
+are bounded by an integrable function independent of $t$.
+For the near part, reflection at the closest endpoint and the local
+central limit theorem give
+\[
+ 1-q_t(x)\ge c\min(1,(|x|-R)/\sqrt t).
+\]
+For $|x|\ge C\sqrt t$ use $q_t(x)\le C e^{-c|x|/\sqrt t}$.
+Thus after division by $\sqrt t$, \eqref{eq:localB} and dominated
+convergence bound the last sum by the integral of the homogeneous
+means at $S$ times $\ell$. Sending $S\to\infty$ proves
+\eqref{eq:tilt}. In particular the same proof with no tilt gives
+a finite upper bound on the logarithmic rate for the sign law.
+
+The pointwise minimizer in \eqref{eq:tilt} is
+$(\alpha/(1-q),\beta(1-q))$ if $1-q\ge\sqrt{\alpha/\beta}$,
+and $(\sqrt{\alpha\beta},\sqrt{\alpha\beta})$ otherwise.
+This follows by differentiation of the strictly convex cost on the
+half-plane and on its boundary. Approximate the minimizer on bounded
+intervals by step functions with values on the same half-plane, and
+use the original intensities on the tails. The parameters stay in a
+compact subset of $(0,\infty)$ and $\ell$ is integrable. Consequently
+\begin{equation}\label{eq:cost}
+ \limsup_{t\to\infty}\frac{-\log\rho(t)}{\sqrt t}
+ \le \int_{\R}
+ \begin{cases}
+ \displaystyle\beta q(y)-\frac{\alpha q(y)}{1-q(y)},
+      &1-q(y)\ge\sqrt{\alpha/\beta},\\[3pt]
+ (\sqrt\beta-\sqrt\alpha)^2,&1-q(y)<\sqrt{\alpha/\beta}
+ \end{cases}\dd y .
+\end{equation}
+Write $\gamma=\min\{\alpha,2\sqrt\alpha(\sqrt\beta-\sqrt\alpha)\}$.
+The integrand is at most $\delta q-\gamma q^2$. On the first branch
+the saving over $\delta q$ is $\alpha q^2/(1-q)$. On the second
+branch use concavity of $\delta q-\gamma q^2$ in $q$. At the left
+endpoint the two branches agree, and at $q=1$ we have
+$\delta-\gamma\ge(\sqrt\beta-\sqrt\alpha)^2$.
+
+For the two required integrals put $\phi=\Phi'$ and
+$\overline\Phi=1-\Phi$. Direct integration gives
+$\int_{\R}q(y)\dd y=\sqrt{8b/\pi}$. Integration by parts twice gives
+\[
+ \int_{\R}q(y)^2\dd y
+ =16\sqrt b\int_0^\infty u\phi(u)\overline\Phi(u)\dd u
+ =16\sqrt b\left(\frac{\phi(0)}{2}-\int_0^\infty\phi(u)^2\dd u\right)
+ =(2-\sqrt2)\sqrt{8b/\pi}.
+\]
+Together with \eqref{eq:trap} this proves \eqref{eq:strict}.
+For $\beta=2\alpha$ we have $\gamma/\delta=2(\sqrt2-1)$, giving
+$1-2(2-\sqrt2)(\sqrt2-1)=9-6\sqrt2$.
+
+\subsection{The dependence on the initial bias}
+
+A different change of measure gives the sharp order as
+$\delta\downarrow0$. For Poisson laws assume the intensities stay
+in a fixed compact subinterval of $(0,\infty)$. For the sign law
+take $p$ close to $1/2$. We prove
+\begin{equation}\label{eq:bias}
+ \limsup_{t\to\infty}\frac{-\log\rho(t)}{\sqrt t}\le C\delta^2.
+\end{equation}
+Set $n=\lceil\sqrt t\rceil$, fix a large integer $M$ and interchange
+the initial species laws on $[-Mn,Mn]$ only. Keep the jump rates
+attached to the species. Denote this product law by $\widetilde{\PP}$.
+Under the homogeneous swapped initial law the mean $B$ count tends
+to zero by Lemma~\ref{lem:rough} with the species interchanged.
+Choose $S$ so large that this mean is at most $\epsilon\delta$,
+and the original homogeneous mean $B$ count at $S$ is at most
+$2\delta$.
+
+Throughout the line the tilted $B$ mean at $S$ is at most $2\delta$
+by monotonicity. Within the swapped interval the sum of the differences
+of the means from those of the homogeneous swapped process, for either
+species, is $O_S(1)$ by \eqref{eq:disp} summed over outside sites
+and inside endpoints. Thus at time $S$ the central half of the
+interval contains at least $\delta Mn-O_S(1)$ particles of type $A$
+in expectation, while the entire interval contains at most
+$\epsilon\delta(2Mn+1)+O_S(1)$ particles of type $B$ in expectation.
+
+Each central $A$ has probability at least $3/4$ of staying within
+the interval for time $t$ on its free continuation, for large $M$.
+The expected number of outside $B$ particles at restart whose free
+paths visit the interval in that time is at most $C\delta n$,
+by summing the maximal displacement probabilities. Each death of a
+confined central $A$ costs one such visitor or one initial insider.
+Choose $\epsilon$ small and $M$ large, independently of $\delta$.
+Under $\widetilde{\PP}$ the expected $A$ count in $[-Mn,Mn]$ at $S+t$
+is at least $c\delta n$ for all sufficiently large $t$.
+
+Write $Z$ for this count and $L=d\widetilde{\PP}/d\PP$.
+The one-site second moment of the likelihood ratio is
+$1+\delta^2/(p(1-p))$ for signs and
+$\exp(\delta^2(\alpha^{-1}+\beta^{-1}))$ for Poisson counts. Hence $\EE L^2\le e^{C M n\delta^2}$.
+Under the original law $\EE Z^3\le C_M n^3$ by free domination and
+$\EE Z=(2Mn+1)\rho(S+t)$. Applying Cauchy--Schwarz twice yields
+\[
+ c\delta n\le\EE[LZ]\le(\EE L^2)^{1/2}
+              (\EE Z)^{1/4}(\EE Z^3)^{1/4}.
+\]
+For each fixed $\delta>0$ the logarithms of the polynomial factors
+and of $\delta$ disappear on division by $\sqrt t$ and passage to
+the time limit. The remaining constant in \eqref{eq:bias} is
+independent of $\delta$ in the stated range. Together with
+\eqref{eq:lineupper} this proves \eqref{eq:order}.
+\Needspace{10\baselineskip}
+\section*{Acknowledgment}
+I asked for work on public conjectures with particular attention to the
+strongest existing results, including research manuscripts released
+outside journals. That choice of scope led here from the balanced
+density estimates to the question of the logarithmic constant away
+from balance. Astra, an AI assistant from OpenAI, identified the
+question, developed the proofs, checked the arguments and calculations
+and drafted the manuscript.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{BL}
+M. Bramson and J. L. Lebowitz,
+Asymptotic behavior of densities for two-particle annihilating random walks,
+\emph{J. Stat. Phys.} \textbf{62} (1991), 297--372.
+\href{https://doi.org/10.1007/BF01020872}{doi:10.1007/BF01020872}.
+
+\bibitem{CRS}
+M. Cabezas, L. T. Rolla and V. Sidoravicius,
+Recurrence and density decay for diffusion-limited annihilating systems,
+\emph{Probab. Theory Related Fields} \textbf{170} (2018), 587--615.
+\href{https://doi.org/10.1007/s00440-017-0763-3}{doi:10.1007/s00440-017-0763-3}.
+
+\Needspace{6\baselineskip}
+\bibitem{DGRS}
+A. Drewitz, J. Gärtner, A. F. Ramírez and R. Sun,
+Survival probability of a random walk among a Poisson system of moving traps,
+in \emph{Probability in Complex Physical Systems},
+Springer Proceedings in Mathematics \textbf{11} (2012), 119--158.
+\href{https://doi.org/10.1007/978-3-642-23811-6_6}{doi:10.1007/978-3-642-23811-6\_6}.
+See \href{https://arxiv.org/abs/1010.3958v4}{arXiv:1010.3958v4},
+Theorem~1.1 and Section~1.3.3.
+
+\bibitem{JJLS}
+T. Johnson, M. Junge, H. Lyu and D. Sivakoff,
+Particle density in diffusion-limited annihilating systems,
+\emph{Ann. Probab.} \textbf{51} (2023), 2301--2344.
+\href{https://doi.org/10.1214/23-AOP1653}{doi:10.1214/23-AOP1653}.
+
+\bibitem{Qiu}
+J. Qiu, Density asymptotics for two-species annihilation with unequal
+diffusivities, \href{https://github.com/sunyrain/AB-Annihilation/tree/69e574df4efcfc211db31fd6b7cb7eba21882874}{research manuscript},
+version 3, 25 December 2026.
+\href{https://doi.org/10.5281/zenodo.25628189}{doi:10.5281/zenodo.25628189}.
+\end{thebibliography}
+\end{document}

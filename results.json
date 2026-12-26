@@ -1,0 +1,70 @@
+{
+  "oneParticle": {
+    "pairClocks": 43740,
+    "immediate": 2664
+  },
+  "stopping": {
+    "cases": 384,
+    "casesWithStrictGain": 254,
+    "maximumPayoffGain": "27/64",
+    "checks": 34304
+  },
+  "algebra": 19461,
+  "rational": 53765,
+  "integrals": [
+    {
+      "alpha": 0.01,
+      "beta": 1,
+      "b": 1,
+      "optimizedCost": 1.519945097,
+      "entropyIntegral": 1.519945097,
+      "explicitBound": 1.570463631,
+      "trapCost": 1.57981143
+    },
+    {
+      "alpha": 0.25,
+      "beta": 1,
+      "b": 1,
+      "optimizedCost": 0.719091714,
+      "entropyIntegral": 0.719091714,
+      "explicitBound": 0.963131864,
+      "trapCost": 1.196826841
+    },
+    {
+      "alpha": 0.5,
+      "beta": 1,
+      "b": 1,
+      "optimizedCost": 0.300851677,
+      "entropyIntegral": 0.300851677,
+      "explicitBound": 0.410686045,
+      "trapCost": 0.797884561
+    },
+    {
+      "alpha": 0.9,
+      "beta": 1,
+      "b": 1,
+      "optimizedCost": 0.013171432,
+      "entropyIntegral": 0.013171432,
+      "explicitBound": 0.068560574,
+      "trapCost": 0.159576912
+    },
+    {
+      "alpha": 1,
+      "beta": 2,
+      "b": 0.25,
+      "optimizedCost": 0.300851677,
+      "entropyIntegral": 0.300851677,
+      "explicitBound": 0.410686045,
+      "trapCost": 0.797884561
+    },
+    {
+      "alpha": 1,
+      "beta": 2,
+      "b": 4,
+      "optimizedCost": 1.203406707,
+      "entropyIntegral": 1.203406707,
+      "explicitBound": 1.642744179,
+      "trapCost": 3.191538243
+    }
+  ]
+}
